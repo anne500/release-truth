@@ -1,0 +1,6 @@
+{
+  "event": "release_check",
+  "question": "Compare Linear REL-6 with the GitHub release blocker and return release risk plus GO/NO-GO recommendation.",
+  "tenant": "default-tenant",
+  "collection": "release-truth-demo"
+}
