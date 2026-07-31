@@ -1,77 +1,145 @@
 # ReleaseTruth
 
-ReleaseTruth is a release-readiness agent for the Agents You Love 2 hackathon. It answers questions that cannot be answered by a single tool, such as:
+> **Truth before release.**
 
-> Which release items marked Done in Linear are contradicted by open GitHub issues showing incomplete implementation?
+ReleaseTruth is an AI release-readiness agent that detects when delivery tracking says a release is complete while current engineering evidence still shows open blockers.
 
-The demo proves a production release contradiction:
+It answers a question that cannot be answered from one system alone:
 
-- Linear issue `REL-6` says **ReleaseTruth production integrations** are **Done** and **Urgent**.
-- GitHub issue **ReleaseTruth production integrations incomplete** remains **Open**, marks the item as a **Release blocker**, and lists incomplete work.
-- HydraDB retrieves both sources from the shared collection `default-tenant / release-truth-demo`.
-- The decision layer returns **CRITICAL risk — NO-GO**.
+> **Which release items marked Done in Linear are contradicted by open GitHub issues showing incomplete implementation?**
 
-## Hackathon requirement mapping
-
-| Requirement | ReleaseTruth implementation |
-|---|---|
-| Two or more connectors | HydraDB connects GitHub + Linear into the same collection. |
-| Kill shot | Re-run the query scoped to only Linear or only GitHub; the contradiction disappears. |
-| Runs live | HydraDB dashboard + RocketRide webhook pipeline + local/API agent. |
-| 90 seconds | Query, show result, scope to one source, show degradation. |
-| Pipeshift | Decision model endpoint converts HydraDB evidence into a release risk verdict. |
-| RocketRide Cloud | Webhook pipeline receives a release check request and returns the verdict. |
-| InsForge | Intent profile defines the ReleaseTruth agent's enterprise behavior and deployment lifecycle. |
-
-## Quick start: local demo
-
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-pip install -r requirements.txt
-python src/release_truth_agent.py --offline evidence/sample_hydradb_results.json
-```
-
-Expected result:
+The demonstrated scenario joins a Linear `Done` claim with an open GitHub release blocker and returns:
 
 ```text
 Release risk: CRITICAL
 Recommendation: NO-GO
 ```
 
-## Live configuration
-
-Create a `.env` file from `.env.example` and set:
-
-- `HYDRADB_API_KEY`
-- `HYDRADB_TENANT_ID=default-tenant`
-- `HYDRADB_COLLECTION=release-truth-demo`
-- `PIPESHIFT_ENDPOINT_URL`
-- `PIPESHIFT_API_KEY`
-- `ROCKETRIDE_WEBHOOK_URL`
-- `ROCKETRIDE_PUBLIC_AUTH_KEY`
-
-Then run:
-
-```bash
-python src/release_truth_agent.py --live
-```
-
 ## Architecture
 
-1. Linear supplies the delivery claim.
-2. GitHub supplies implementation evidence.
-3. HydraDB retrieves both sources from one context graph.
-4. Pipeshift provides the inference layer for the structured risk verdict.
-5. RocketRide exposes the workflow through a webhook-triggered pipeline.
-6. InsForge defines the agent intent, policy, evidence requirements, and output contract.
+![ReleaseTruth architecture](docs/release-truth-architecture.svg)
 
-## Submission files
+ReleaseTruth is designed around four load-bearing services:
 
-- `src/release_truth_agent.py` — working local/live agent
-- `evidence/sample_hydradb_results.json` — captured cross-source evidence
-- `insforge/intent_profile.yaml` — enterprise intent and policy profile
-- `rocketride/request.json` — webhook request payload
-- `docs/PROJECT_DESCRIPTION.md` — detailed project write-up
-- `docs/PITCH_SCRIPT_3_MIN.md` — three-minute presentation script
-- `docs/SUBMISSION_CHECKLIST.md` — final submission checklist
+- **HydraDB** — cross-source retrieval from Linear and GitHub.
+- **Pipeshift** — specialized evidence analysis and structured explanation.
+- **RocketRide Cloud** — managed webhook orchestration.
+- **InsForge** — intent, policy, lifecycle, and audit management.
+
+Read the full [project description](docs/PROJECT_DESCRIPTION.md).
+
+## Working prototype
+
+### Windows PowerShell
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r .\requirements.txt
+python .\src\release_truth_agent.py --offline .\evidence\sample_hydradb_results.json
+```
+
+### Linux or macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python src/release_truth_agent.py --offline evidence/sample_hydradb_results.json
+```
+
+Expected result:
+
+```json
+{
+  "release_risk": "CRITICAL",
+  "recommendation": "NO-GO",
+  "contradiction": "Linear claims the release item is Done, but GitHub shows an open release blocker with incomplete implementation evidence."
+}
+```
+
+## Demonstrated cross-source evidence
+
+### Linear
+
+- Issue: `REL-6`
+- Title: `ReleaseTruth production integrations`
+- Status: `Done`
+- Priority: `Urgent`
+
+### GitHub
+
+- Issue: `ReleaseTruth production integrations incomplete`
+- Status: `Open`
+- Priority: `Release blocker`
+
+### HydraDB
+
+Both sources are synchronized into:
+
+```text
+default-tenant / release-truth-demo
+```
+
+Graph-context retrieval surfaces the contradictory records in the same query result.
+
+## Kill shot
+
+```text
+Linear + GitHub
+→ contradiction found
+→ CRITICAL / NO-GO
+
+Linear only
+→ Done claim remains
+→ blocker disappears
+→ answer degrades
+```
+
+This proves that the useful answer depends on multiple connected sources rather than a hardcoded response.
+
+## Repository structure
+
+```text
+docs/
+  PROJECT_DESCRIPTION.md
+  release-truth-architecture.svg
+  UPGRADE_ROADMAP.md
+evidence/
+  sample_hydradb_results.json
+insforge/
+  intent_profile.yaml
+rocketride/
+  request.json
+src/
+  release_truth_agent.py
+requirements.txt
+README.md
+```
+
+## Current verification status
+
+| Component | Status |
+|---|---|
+| Local agent | Verified |
+| HydraDB Linear + GitHub retrieval | Verified live |
+| RocketRide webhook | Verified live |
+| Pipeshift endpoint | Final wiring in progress |
+| InsForge runtime | Final wiring in progress |
+| Repository visibility | Private during development; public at submission |
+
+The repository will only be made public after secrets, documentation, screenshots, and the final submission package have been reviewed.
+
+## Submission materials
+
+- [Detailed project description](docs/PROJECT_DESCRIPTION.md)
+- [Architecture diagram](docs/release-truth-architecture.svg)
+- [Upgrade roadmap](docs/UPGRADE_ROADMAP.md)
+- Local working prototype
+- Captured cross-source evidence
+- RocketRide request payload
+- InsForge intent profile
+
+## Core principle
+
+> **Do not release because one system says Done. Release when the evidence agrees.**
