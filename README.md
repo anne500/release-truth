@@ -83,18 +83,33 @@ default-tenant / release-truth-demo
 
 Graph-context retrieval surfaces the contradictory records in the same query result.
 
-## Kill shot
+## HydraDB evidence and kill shot
 
-```text
-Linear + GitHub
-→ contradiction found
-→ CRITICAL / NO-GO
+Read the complete [HydraDB kill-shot walkthrough](docs/HYDRADB_KILL_SHOT.md).
 
-Linear only
-→ Done claim remains
-→ blocker disappears
-→ answer degrades
-```
+### Full cross-source retrieval
+
+The shared collection retrieves both the Linear delivery claim and the GitHub implementation blocker.
+
+![Full HydraDB cross-source result](docs/screenshots/06-hydradb-full-cross-source-result.png)
+
+### GitHub-only ablation
+
+The blocker remains, but the official Linear delivery commitment disappears.
+
+![HydraDB GitHub-only kill shot](docs/screenshots/07-hydradb-kill-shot-github-only.png)
+
+### Linear-only ablation
+
+The `Done` claim remains, but the open GitHub blocker disappears, creating false-ready risk.
+
+![HydraDB Linear-only kill shot](docs/screenshots/08-hydradb-kill-shot-linear-only.png)
+
+| Retrieval scope | Evidence available | What disappears | Result |
+|---|---|---|---|
+| Linear + GitHub | Delivery claim and open implementation blocker | Nothing material | Contradiction is provable; `CRITICAL / NO-GO` |
+| GitHub only | Open release blocker | Official Linear delivery commitment | Cannot prove the blocker contradicts an approved release |
+| Linear only | `Done` and approved delivery claim | Current implementation blocker | Release can falsely appear ready |
 
 This proves that the useful answer depends on multiple connected sources rather than a hardcoded response.
 
@@ -102,9 +117,14 @@ This proves that the useful answer depends on multiple connected sources rather 
 
 ```text
 docs/
+  HYDRADB_KILL_SHOT.md
   PROJECT_DESCRIPTION.md
   release-truth-architecture.svg
   UPGRADE_ROADMAP.md
+  screenshots/
+    06-hydradb-full-cross-source-result.png
+    07-hydradb-kill-shot-github-only.png
+    08-hydradb-kill-shot-linear-only.png
 evidence/
   sample_hydradb_results.json
 insforge/
@@ -123,6 +143,7 @@ README.md
 |---|---|
 | Local agent | Verified |
 | HydraDB Linear + GitHub retrieval | Verified live |
+| HydraDB single-source kill shot | Verified live |
 | RocketRide webhook | Verified live |
 | Pipeshift endpoint | Final wiring in progress |
 | InsForge runtime | Final wiring in progress |
@@ -134,9 +155,9 @@ The repository will only be made public after secrets, documentation, screenshot
 
 - [Detailed project description](docs/PROJECT_DESCRIPTION.md)
 - [Architecture diagram](docs/release-truth-architecture.svg)
+- [HydraDB evidence and kill shot](docs/HYDRADB_KILL_SHOT.md)
 - [Upgrade roadmap](docs/UPGRADE_ROADMAP.md)
 - Local working prototype
-- Captured cross-source evidence
 - RocketRide request payload
 - InsForge intent profile
 
