@@ -19,12 +19,12 @@ Recommendation: NO-GO
 
 ![ReleaseTruth architecture](docs/release-truth-architecture.svg)
 
-ReleaseTruth is designed around four load-bearing services:
+ReleaseTruth is built around four load-bearing services:
 
 - **HydraDB** — cross-source retrieval from Linear and GitHub.
 - **Pipeshift** — specialized evidence analysis and structured explanation.
 - **RocketRide Cloud** — managed webhook orchestration.
-- **InsForge** — intent, policy, lifecycle, and audit management.
+- **InsForge** — live intent, policy, lifecycle, and audit management.
 
 Read the full [project description](docs/PROJECT_DESCRIPTION.md).
 
@@ -89,8 +89,6 @@ Read the complete [HydraDB kill-shot walkthrough](docs/HYDRADB_KILL_SHOT.md).
 
 ### Full cross-source retrieval
 
-The shared collection retrieves both the Linear delivery claim and the GitHub implementation blocker.
-
 ![Full HydraDB cross-source result](docs/screenshots/06-hydradb-full-cross-source-result.png)
 
 ### GitHub-only ablation
@@ -111,13 +109,27 @@ The `Done` claim remains, but the open GitHub blocker disappears, creating false
 | GitHub only | Open release blocker | Official Linear delivery commitment | Cannot prove the blocker contradicts an approved release |
 | Linear only | `Done` and approved delivery claim | Current implementation blocker | Release can falsely appear ready |
 
-This proves that the useful answer depends on multiple connected sources rather than a hardcoded response.
+## Live InsForge control plane
+
+Read the [InsForge control and audit walkthrough](docs/INSFORGE_CONTROL_PLANE.md).
+
+The production InsForge project now contains:
+
+- active intent profile `release-truth-v1`;
+- required sources `Linear` and `GitHub`;
+- versioned cross-source release policy;
+- a live `REL-6` audit record;
+- recorded result `CRITICAL / NO-GO`;
+- integration-state metadata for HydraDB, RocketRide, Pipeshift, and InsForge.
+
+This makes InsForge a live governance and audit layer rather than a static YAML artifact.
 
 ## Repository structure
 
 ```text
 docs/
   HYDRADB_KILL_SHOT.md
+  INSFORGE_CONTROL_PLANE.md
   PROJECT_DESCRIPTION.md
   release-truth-architecture.svg
   UPGRADE_ROADMAP.md
@@ -125,6 +137,8 @@ docs/
     06-hydradb-full-cross-source-result.png
     07-hydradb-kill-shot-github-only.png
     08-hydradb-kill-shot-linear-only.png
+    10-insforge-live-intent-profile.png
+    11-insforge-live-audit-run.png
 evidence/
   sample_hydradb_results.json
 insforge/
@@ -145,21 +159,21 @@ README.md
 | HydraDB Linear + GitHub retrieval | Verified live |
 | HydraDB single-source kill shot | Verified live |
 | RocketRide webhook | Verified live |
-| Pipeshift endpoint | Final wiring in progress |
-| InsForge runtime | Final wiring in progress |
+| InsForge intent profile | Verified live |
+| InsForge audit run | Verified live |
+| Pipeshift serverless API | Active; live inference waiting for hackathon wallet credits |
+| Final RocketRide end-to-end workflow | Pending |
 | Repository visibility | Private during development; public at submission |
-
-The repository will only be made public after secrets, documentation, screenshots, and the final submission package have been reviewed.
 
 ## Submission materials
 
 - [Detailed project description](docs/PROJECT_DESCRIPTION.md)
 - [Architecture diagram](docs/release-truth-architecture.svg)
 - [HydraDB evidence and kill shot](docs/HYDRADB_KILL_SHOT.md)
+- [InsForge control and audit plane](docs/INSFORGE_CONTROL_PLANE.md)
 - [Upgrade roadmap](docs/UPGRADE_ROADMAP.md)
 - Local working prototype
 - RocketRide request payload
-- InsForge intent profile
 
 ## Core principle
 
