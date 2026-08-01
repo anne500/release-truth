@@ -122,6 +122,14 @@ The production InsForge project now contains:
 - recorded result `CRITICAL / NO-GO`;
 - integration-state metadata for HydraDB, RocketRide, Pipeshift, and InsForge.
 
+### Live intent profile
+
+![InsForge live intent profile](docs/screenshots/10-insforge-live-intent-profile.png)
+
+### Live audit run
+
+![InsForge live audit run](docs/screenshots/11-insforge-live-audit-run.png)
+
 This makes InsForge a live governance and audit layer rather than a static YAML artifact.
 
 ## Repository structure
