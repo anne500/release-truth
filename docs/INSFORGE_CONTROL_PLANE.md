@@ -16,6 +16,8 @@ The production project contains an active profile with:
 
 The profile requires cross-source evidence and prevents a one-source GO decision when an open release blocker contradicts a Done delivery claim.
 
+![InsForge live intent profile](screenshots/10-insforge-live-intent-profile.png)
+
 ## Policy rules
 
 The live profile enforces:
@@ -57,6 +59,8 @@ The `analysis_runs` table stores the demonstrated `REL-6` decision:
 
 The audit record preserves the Linear delivery claim, the GitHub blocker evidence, the contradiction statement, integration state, and timestamp.
 
+![InsForge live audit run](screenshots/11-insforge-live-audit-run.png)
+
 ## Why InsForge is load-bearing
 
 InsForge is not used as a static configuration file. The policy and audit data are stored in a live production project. This allows ReleaseTruth to:
@@ -66,16 +70,9 @@ InsForge is not used as a static configuration file. The policy and audit data a
 3. Preserve an immutable record of what evidence and policy produced each verdict.
 4. Support future approval, override, and remediation workflows.
 
-## Evidence screenshots
-
-The repository includes screenshots of:
-
-- the active live intent profile;
-- the live `CRITICAL / NO-GO` audit run.
-
-These should be stored under `docs/screenshots/` as:
+## Evidence files
 
 ```text
-10-insforge-live-intent-profile.png
-11-insforge-live-audit-run.png
+docs/screenshots/10-insforge-live-intent-profile.png
+docs/screenshots/11-insforge-live-audit-run.png
 ```
