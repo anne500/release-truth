@@ -71,7 +71,7 @@ The guarded mode lets us study model reasoning without allowing a model failure 
 ## Quick start on Windows
 
 ```powershell
-cd C:\Users\ishan\release-truth-submission
+cd C:\Users\ishan\release-truth
 
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -102,21 +102,25 @@ ollama list
 ollama pull qwen3.5:4b
 ```
 
-Then run:
+Then run the complete local demo:
 
 ```powershell
-python .\src\release_truth_agent.py `
-  --provider ollama `
-  --decision-mode guarded `
-  --evidence .\evidence\sample_hydradb_results.json
+.\scripts\run_qwen_demo.ps1
 ```
 
-The output includes:
+The script warms the model with thinking disabled, runs the deterministic baseline, runs the guarded Ollama/Qwen verdict, and executes the regression tests.
 
-- structured release verdict;
-- provider and model metadata;
-- deterministic baseline;
-- whether the model agreed with the baseline.
+A verified local run on **2026-09-05** produced:
+
+```text
+Ollama warm-up response: READY
+Deterministic baseline: CRITICAL / NO-GO
+Guarded qwen3.5:4b verdict: CRITICAL / NO-GO
+model_agrees_with_baseline: true
+4 passed
+```
+
+Read the [verified local baseline run record](docs/VERIFIED_BASELINE_RUN_2026-09-05.md).
 
 ### 3. Raw model evaluation
 
@@ -246,10 +250,13 @@ src/
       openai_compatible.py
 scripts/
   run_ablation.py
+  run_qwen_demo.ps1
 tests/
   test_decision.py
 docs/
   THESIS_INFERENCE_ARCHITECTURE.md
+  THESIS_EXPERIMENT_PLAN.md
+  VERIFIED_BASELINE_RUN_2026-09-05.md
   release-truth-thesis-architecture.svg
   HYDRADB_KILL_SHOT.md
   INSFORGE_CONTROL_PLANE.md
