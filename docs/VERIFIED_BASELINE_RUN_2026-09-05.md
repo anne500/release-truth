@@ -69,6 +69,30 @@ The deterministic regression suite verified:
 - GitHub blocker only → `HIGH / NO-GO`
 - both required sources with no blocker → `LOW / GO`
 
+## Persistent InsForge audit record
+
+The verified run was persisted in `public.analysis_runs` with:
+
+```text
+id: 6
+release_key: REL-6
+experiment_label: baseline-cross-source-guarded
+provider: ollama
+model_name: qwen3.5:4b
+decision_mode: guarded
+source_scope: Linear + GitHub
+baseline_risk: CRITICAL
+baseline_recommendation: NO-GO
+model_risk: CRITICAL
+model_recommendation: NO-GO
+model_agrees_with_baseline: true
+release_risk: CRITICAL
+recommendation: NO-GO
+test_status: 4 passed
+```
+
+See [Verified InsForge Qwen Audit Record](VERIFIED_INSFORGE_QWEN_AUDIT_2026-09-05.md).
+
 ## Research significance
 
 This run establishes a reproducible local baseline that does not depend on Pipeshift, RocketRide, or any hosted LLM API. It demonstrates the thesis design goal of separating:
@@ -80,12 +104,16 @@ This run establishes a reproducible local baseline that does not depend on Pipes
 
 The guarded architecture preserved the safety decision while still allowing the local LLM to provide a grounded explanation.
 
-## Evidence screenshot
+## Evidence screenshots
 
-Save the successful PowerShell screenshot in:
+The successful PowerShell run is stored as:
 
 ```text
 docs/screenshots/12-ollama-qwen-guarded-baseline.png
 ```
 
-That image should show the warm-up, deterministic verdict, guarded Ollama/Qwen verdict, `model_agrees_with_baseline: true`, and `4 passed` test result.
+The corresponding InsForge thesis audit should be stored as:
+
+```text
+docs/screenshots/13-insforge-qwen-thesis-baseline.png
+```
