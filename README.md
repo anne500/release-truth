@@ -2,186 +2,280 @@
 
 > **Truth before release.**
 
-ReleaseTruth is an AI release-readiness agent that detects when delivery tracking says a release is complete while current engineering evidence still shows open blockers.
+ReleaseTruth is an evidence-grounded AI agent for Build, Release, and Integration (BRI) engineering. It detects when delivery tracking says a release is complete while current engineering evidence still shows open blockers, then produces an auditable **GO**, **REVIEW**, or **NO-GO** recommendation.
 
-It answers a question that cannot be answered from one system alone:
+The central question is deliberately cross-system:
 
 > **Which release items marked Done in Linear are contradicted by open GitHub issues showing incomplete implementation?**
 
-The demonstrated scenario joins a Linear `Done` claim with an open GitHub release blocker and returns:
+The demonstrated `REL-6` scenario joins a Linear `Done` claim with an open GitHub release blocker and produces:
 
 ```text
 Release risk: CRITICAL
 Recommendation: NO-GO
 ```
 
+## Thesis direction
+
+ReleaseTruth began as an Agents You Love 2 hackathon prototype and is now being developed as a reproducible research artifact for a PhD study of GenAI-assisted BRI engineering.
+
+The inference layer is now **provider-independent**. Pipeshift is retained as an optional historical adapter rather than a hard dependency.
+
+The primary thesis baseline is:
+
+```text
+Ollama + qwen3.5:4b
+```
+
+Optional comparison providers include Gemini, OpenAI, and Pipeshift.
+
+Read the [thesis inference architecture](docs/THESIS_INFERENCE_ARCHITECTURE.md).
+
 ## Architecture
 
-![ReleaseTruth architecture](docs/release-truth-architecture.svg)
+![ReleaseTruth thesis architecture](docs/release-truth-thesis-architecture.svg)
 
-ReleaseTruth is built around four load-bearing services:
+```text
+Linear ─┐
+        ├──> HydraDB evidence bundle ───> ReleaseTruth Agent
+GitHub ─┘                                      │
+                                               ├── deterministic safety baseline
+                                               │
+                                               └── inference provider adapter
+                                                     ├── Ollama + qwen3.5:4b
+                                                     ├── Gemini
+                                                     ├── OpenAI
+                                                     └── Pipeshift (optional)
+                                                          │
+                                                          v
+                                              structured release verdict
+                                                          │
+                                                          v
+                                              InsForge policy + audit history
+```
 
-- **HydraDB** — cross-source retrieval from Linear and GitHub.
-- **Pipeshift** — specialized evidence analysis and structured explanation.
-- **RocketRide Cloud** — managed webhook orchestration.
-- **InsForge** — live intent, policy, lifecycle, and audit management.
+RocketRide remains available as an optional orchestration experiment, but ReleaseTruth correctness no longer depends on it.
 
-Read the full [project description](docs/PROJECT_DESCRIPTION.md).
+## Decision modes
 
-## Working prototype
+ReleaseTruth supports three research/operational modes:
 
-### Windows PowerShell
+| Mode | Behavior |
+|---|---|
+| `deterministic` | Rules-only baseline; no LLM required |
+| `model` | Model verdict is authoritative; useful for raw LLM evaluation |
+| `guarded` | Deterministic risk/recommendation + model explanation; default operational mode |
+
+The guarded mode lets us study model reasoning without allowing a model failure to weaken the release gate.
+
+## Quick start on Windows
 
 ```powershell
+cd C:\Users\ishan\release-truth-submission
+
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r .\requirements.txt
-python .\src\release_truth_agent.py --offline .\evidence\sample_hydradb_results.json
+pip install -r .\requirements-dev.txt
 ```
 
-### Linux or macOS
+### 1. No-LLM deterministic baseline
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python src/release_truth_agent.py --offline evidence/sample_hydradb_results.json
+```powershell
+python .\src\release_truth_agent.py `
+  --provider ollama `
+  --decision-mode deterministic `
+  --evidence .\evidence\sample_hydradb_results.json
 ```
 
-Expected result:
+Expected decision:
 
-```json
-{
-  "release_risk": "CRITICAL",
-  "recommendation": "NO-GO",
-  "contradiction": "Linear claims the release item is Done, but GitHub shows an open release blocker with incomplete implementation evidence."
-}
+```text
+CRITICAL / NO-GO
 ```
 
-## Demonstrated cross-source evidence
+### 2. Local Ollama + Qwen baseline
 
-### Linear
+Confirm Ollama is running and the model is available:
 
-- Issue: `REL-6`
-- Title: `ReleaseTruth production integrations`
-- Status: `Done`
-- Priority: `Urgent`
+```powershell
+ollama list
+ollama pull qwen3.5:4b
+```
 
-### GitHub
+Then run:
 
-- Issue: `ReleaseTruth production integrations incomplete`
-- Status: `Open`
-- Priority: `Release blocker`
+```powershell
+python .\src\release_truth_agent.py `
+  --provider ollama `
+  --decision-mode guarded `
+  --evidence .\evidence\sample_hydradb_results.json
+```
+
+The output includes:
+
+- structured release verdict;
+- provider and model metadata;
+- deterministic baseline;
+- whether the model agreed with the baseline.
+
+### 3. Raw model evaluation
+
+```powershell
+python .\src\release_truth_agent.py `
+  --provider ollama `
+  --decision-mode model `
+  --evidence .\evidence\sample_hydradb_results.json
+```
+
+This mode is intended for thesis evaluation of model decision quality.
+
+## Source-ablation experiment
+
+The HydraDB kill shot is now reproducible as an experiment:
+
+```powershell
+$env:PYTHONPATH="src"
+python .\scripts\run_ablation.py --provider deterministic --decision-mode deterministic
+python .\scripts\run_ablation.py --provider ollama --decision-mode model
+python .\scripts\run_ablation.py --provider ollama --decision-mode guarded
+```
+
+The experiment evaluates:
+
+1. Linear + GitHub;
+2. Linear only;
+3. GitHub only.
+
+Expected deterministic behavior:
+
+| Evidence scope | Risk | Recommendation |
+|---|---|---|
+| Linear + GitHub contradiction | CRITICAL | NO-GO |
+| Linear only | MEDIUM | REVIEW |
+| GitHub blocker only | HIGH | NO-GO |
+
+The safety baseline deliberately prevents a single-source GO decision.
+
+## Optional hosted providers
+
+Copy `.env.example` to `.env` and populate only the provider you want to test.
+
+### Gemini
+
+```powershell
+python .\src\release_truth_agent.py --provider gemini --decision-mode model
+```
+
+### OpenAI
+
+```powershell
+python .\src\release_truth_agent.py --provider openai --decision-mode model
+```
+
+### Pipeshift
+
+```powershell
+python .\src\release_truth_agent.py --provider pipeshift --decision-mode model
+```
+
+Pipeshift is preserved through the same OpenAI-compatible provider interface but is no longer required for the project to run.
+
+## Tests
+
+```powershell
+pytest
+```
+
+The current deterministic test suite verifies:
+
+- cross-source contradiction → `CRITICAL / NO-GO`;
+- Linear-only evidence → `MEDIUM / REVIEW`;
+- GitHub blocker only → `HIGH / NO-GO`;
+- both required sources with no blocker → `LOW / GO`.
+
+## Demonstrated live evidence
 
 ### HydraDB
 
-Both sources are synchronized into:
+Linear and GitHub were synchronized into the shared collection:
 
 ```text
 default-tenant / release-truth-demo
 ```
 
-Graph-context retrieval surfaces the contradictory records in the same query result.
-
-## HydraDB evidence and kill shot
-
-Read the complete [HydraDB kill-shot walkthrough](docs/HYDRADB_KILL_SHOT.md).
-
-### Full cross-source retrieval
+Read the full [HydraDB kill-shot walkthrough](docs/HYDRADB_KILL_SHOT.md).
 
 ![Full HydraDB cross-source result](docs/screenshots/06-hydradb-full-cross-source-result.png)
 
-### GitHub-only ablation
-
-The blocker remains, but the official Linear delivery commitment disappears.
-
 ![HydraDB GitHub-only kill shot](docs/screenshots/07-hydradb-kill-shot-github-only.png)
-
-### Linear-only ablation
-
-The `Done` claim remains, but the open GitHub blocker disappears, creating false-ready risk.
 
 ![HydraDB Linear-only kill shot](docs/screenshots/08-hydradb-kill-shot-linear-only.png)
 
-| Retrieval scope | Evidence available | What disappears | Result |
-|---|---|---|---|
-| Linear + GitHub | Delivery claim and open implementation blocker | Nothing material | Contradiction is provable; `CRITICAL / NO-GO` |
-| GitHub only | Open release blocker | Official Linear delivery commitment | Cannot prove the blocker contradicts an approved release |
-| Linear only | `Done` and approved delivery claim | Current implementation blocker | Release can falsely appear ready |
+### InsForge
 
-## Live InsForge control plane
-
-Read the [InsForge control and audit walkthrough](docs/INSFORGE_CONTROL_PLANE.md).
-
-The production InsForge project now contains:
+InsForge was verified as a live control and audit plane with:
 
 - active intent profile `release-truth-v1`;
 - required sources `Linear` and `GitHub`;
-- versioned cross-source release policy;
-- a live `REL-6` audit record;
-- recorded result `CRITICAL / NO-GO`;
-- integration-state metadata for HydraDB, RocketRide, Pipeshift, and InsForge.
+- versioned policy rules;
+- a live `REL-6` `CRITICAL / NO-GO` audit record.
 
-### Live intent profile
+Read the [InsForge control-plane walkthrough](docs/INSFORGE_CONTROL_PLANE.md).
 
 ![InsForge live intent profile](docs/screenshots/10-insforge-live-intent-profile.png)
 
-### Live audit run
-
 ![InsForge live audit run](docs/screenshots/11-insforge-live-audit-run.png)
 
-This makes InsForge a live governance and audit layer rather than a static YAML artifact.
-
-## Repository structure
+## Provider-independent code structure
 
 ```text
+src/
+  release_truth_agent.py
+  releasetruth/
+    __init__.py
+    agent.py
+    decision.py
+    models.py
+    prompts.py
+    providers/
+      __init__.py
+      base.py
+      factory.py
+      ollama.py
+      gemini.py
+      openai_compatible.py
+scripts/
+  run_ablation.py
+tests/
+  test_decision.py
 docs/
+  THESIS_INFERENCE_ARCHITECTURE.md
+  release-truth-thesis-architecture.svg
   HYDRADB_KILL_SHOT.md
   INSFORGE_CONTROL_PLANE.md
   PROJECT_DESCRIPTION.md
-  release-truth-architecture.svg
   UPGRADE_ROADMAP.md
-  screenshots/
-    06-hydradb-full-cross-source-result.png
-    07-hydradb-kill-shot-github-only.png
-    08-hydradb-kill-shot-linear-only.png
-    10-insforge-live-intent-profile.png
-    11-insforge-live-audit-run.png
 evidence/
   sample_hydradb_results.json
-insforge/
-  intent_profile.yaml
-rocketride/
-  request.json
-src/
-  release_truth_agent.py
-requirements.txt
-README.md
 ```
 
-## Current verification status
+## Research questions ReleaseTruth can support
 
-| Component | Status |
-|---|---|
-| Local agent | Verified |
-| HydraDB Linear + GitHub retrieval | Verified live |
-| HydraDB single-source kill shot | Verified live |
-| RocketRide webhook | Verified live |
-| InsForge intent profile | Verified live |
-| InsForge audit run | Verified live |
-| Pipeshift serverless API | Active; live inference waiting for hackathon wallet credits |
-| Final RocketRide end-to-end workflow | Pending |
-| Repository visibility | Private during development; public at submission |
+ReleaseTruth can be used to study:
 
-## Submission materials
+- single-source versus multi-source evidence;
+- false-ready and false-block rates;
+- LLM agreement with deterministic release policy;
+- local versus hosted model consistency;
+- structured-output reliability;
+- provider-to-provider variance;
+- latency and inference cost;
+- policy sensitivity;
+- evidence groundedness and provenance completeness.
 
-- [Detailed project description](docs/PROJECT_DESCRIPTION.md)
-- [Architecture diagram](docs/release-truth-architecture.svg)
-- [HydraDB evidence and kill shot](docs/HYDRADB_KILL_SHOT.md)
-- [InsForge control and audit plane](docs/INSFORGE_CONTROL_PLANE.md)
-- [Upgrade roadmap](docs/UPGRADE_ROADMAP.md)
-- Local working prototype
-- RocketRide request payload
+## Historical hackathon integrations
+
+The repository retains the original HydraDB, InsForge, RocketRide, and Pipeshift artifacts because they document the evolution of the prototype. The thesis implementation does **not** require Pipeshift credits or RocketRide availability to remain reproducible.
 
 ## Core principle
 
