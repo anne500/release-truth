@@ -1,37 +1,24 @@
 # ReleaseTruth
 
-## AI release-readiness verification with cross-source evidence
+## Evidence-grounded release readiness for Build, Release, and Integration engineering
 
 **Tagline:** Truth before release.
 
-ReleaseTruth is an AI release-readiness agent that verifies whether a product is genuinely ready for production by comparing delivery claims with current engineering evidence. Instead of trusting a single status field, it connects planning and implementation systems, retrieves the evidence behind a release, detects contradictions, and returns an auditable **GO**, **REVIEW**, or **NO-GO** recommendation.
+ReleaseTruth is an AI-assisted release-readiness system that verifies whether a product is genuinely ready for production by comparing delivery claims with current engineering evidence. Instead of trusting a single status field, it retrieves evidence across systems, detects contradictions, applies explicit release policy, and produces an auditable **GO**, **REVIEW**, or **NO-GO** recommendation.
 
-The project was created for the **Agents You Love 2** hackathon and is designed around four load-bearing platform integrations:
+ReleaseTruth began as an Agents You Love 2 hackathon prototype and is now being developed as a reproducible research artifact for a PhD study of GenAI-assisted Build, Release, and Integration (BRI) engineering.
 
-- **HydraDB** for cross-source context and evidence retrieval.
-- **Pipeshift** for specialized inference and evidence-grounded explanation.
-- **RocketRide Cloud** for managed workflow orchestration.
-- **InsForge** for intent, policy, lifecycle, and audit management.
+The inference layer is provider-independent. The primary thesis baseline is local **Ollama + qwen3.5:4b**, with optional comparison providers including Gemini, OpenAI, and Pipeshift.
 
 ---
 
-## 1. The problem
+## 1. Research problem
 
-Modern release decisions are made across fragmented systems.
+Release decisions are distributed across multiple systems.
 
-A roadmap item may be marked **Done** in a planning tool while the corresponding implementation issue remains open in GitHub. CI may be failing even though a release checklist is complete. A deployment may be approved while a recent incident or unresolved blocker says otherwise.
+A planning item may be marked **Done** while the corresponding implementation issue remains open. CI may still be failing after a release checklist is complete. A deployment may be approved while unresolved engineering evidence says otherwise.
 
-Each individual source can appear internally consistent, but the release decision is still wrong because the truth is distributed.
-
-This creates a high-risk failure mode:
-
-> A team can make a confident release decision from incomplete evidence.
-
-Traditional dashboards summarize one system at a time. Generic chatbots can restate retrieved records, but they do not reliably prove whether a release claim is contradicted by implementation evidence. ReleaseTruth is built specifically to answer that cross-system question.
-
----
-
-## 2. The impossible question
+Each source can look internally consistent while the overall release decision is wrong because the truth is distributed.
 
 The central ReleaseTruth question is:
 
@@ -39,41 +26,15 @@ The central ReleaseTruth question is:
 
 This question cannot be answered correctly from either source alone.
 
-- **Linear alone** shows the official delivery claim.
-- **GitHub alone** shows current implementation evidence.
-- **Only the combined evidence** reveals that the release claim and engineering reality conflict.
+- Linear provides the official delivery claim.
+- GitHub provides current implementation evidence.
+- The contradiction only becomes visible when both are examined together.
 
-That dependency is the core of the product and the basis of the hackathon kill-shot demonstration.
-
----
-
-## 3. The ReleaseTruth solution
-
-ReleaseTruth performs six steps:
-
-1. **Trigger** a release-readiness check through RocketRide Cloud or the local prototype.
-2. **Load intent and policy** from the InsForge control plane.
-3. **Retrieve evidence** from a shared HydraDB collection containing Linear and GitHub records.
-4. **Analyze contradictions** using a specialized Pipeshift inference layer.
-5. **Assign risk and recommendation** using a structured decision contract.
-6. **Return an audit-ready result** with sources, evidence, rationale, and workflow metadata.
-
-The output is intentionally operational rather than conversational:
-
-```json
-{
-  "release_risk": "CRITICAL",
-  "recommendation": "NO-GO",
-  "contradiction": "Linear reports the release item as Done while GitHub shows an open release blocker with incomplete implementation evidence.",
-  "sources_used": ["Linear", "GitHub"]
-}
-```
+This cross-source dependency makes ReleaseTruth suitable for studying whether GenAI can improve BRI decision quality without hiding provenance or policy.
 
 ---
 
-## 4. Demonstrated release scenario
-
-The prototype uses a live contradiction across two connected systems.
+## 2. Demonstrated scenario
 
 ### Linear delivery claim
 
@@ -81,329 +42,380 @@ The prototype uses a live contradiction across two connected systems.
 - Title: `ReleaseTruth production integrations`
 - Status: `Done`
 - Priority: `Urgent`
-- Delivery claim: approved for the production demo
+- Claim: approved for the production demo
 
 ### GitHub implementation evidence
 
 - Issue: `ReleaseTruth production integrations incomplete`
 - Status: `Open`
 - Priority: `Release blocker`
-- Completed item: RocketRide Cloud webhook deployed and tested
-- Incomplete items: HydraDB cross-source query, Pipeshift inference endpoint, InsForge intent profile, and final production workflow
+- Evidence: implementation work remained incomplete
 
-### ReleaseTruth verdict
-
-- Risk: `CRITICAL`
-- Recommendation: `NO-GO`
-- Reason: the official delivery claim is contradicted by the current implementation state
-
-This scenario is simple enough to understand in seconds, but representative of a real enterprise release-governance problem.
-
----
-
-## 5. Architecture
-
-![ReleaseTruth Architecture](./release-truth-architecture.svg)
-
-### End-to-end production path
-
-```text
-RocketRide webhook
-        |
-        v
-InsForge intent + policy
-        |
-        v
-HydraDB cross-source retrieval
-   Linear + GitHub evidence
-        |
-        v
-Pipeshift release evidence judge
-        |
-        v
-GO / REVIEW / NO-GO
-        |
-        v
-RocketRide response + InsForge audit record
-```
-
-The system separates evidence retrieval, policy, inference, orchestration, and decision presentation so each component has a clear and necessary role.
-
----
-
-## 6. How the four platforms are woven together
-
-### 6.1 HydraDB — cross-source evidence layer
-
-HydraDB is the foundation of the answer.
-
-ReleaseTruth connects **Linear** and **GitHub** to a shared collection:
-
-```text
-default-tenant / release-truth-demo
-```
-
-The query console uses graph-context retrieval to surface both the official delivery claim and the implementation blocker in one evidence trace. The result includes retrieved chunks, relationships, provenance, and relevance scores.
-
-HydraDB is load-bearing because the contradiction does not exist in either source independently. It only becomes visible when both records are retrieved together.
-
-### 6.2 Pipeshift — specialized release evidence judge
-
-Pipeshift provides the reasoning layer that converts retrieved evidence into a structured release verdict.
-
-The specialized prompt instructs the model to:
-
-- distinguish delivery claims from implementation evidence;
-- identify direct contradictions;
-- list completed and incomplete integrations;
-- assign a risk level;
-- return one of `GO`, `REVIEW`, or `NO-GO`;
-- cite the source systems used;
-- avoid inventing facts not present in the retrieved evidence.
-
-The intended output contract is strict JSON so the verdict can be consumed by RocketRide and stored by InsForge without brittle text parsing.
-
-### 6.3 RocketRide Cloud — managed orchestration layer
-
-RocketRide Cloud provides the managed workflow entry point.
-
-A webhook request starts the release check, passes the release identifier and source scope into the workflow, invokes the required services, and returns the structured result. RocketRide also provides the trace that proves the analysis ran as a managed cloud pipeline rather than as a local-only script.
-
-The workflow contract is designed around a request such as:
-
-```json
-{
-  "release_id": "REL-6",
-  "source_scope": ["Linear", "GitHub"],
-  "question": "Is this release genuinely ready for production?"
-}
-```
-
-### 6.4 InsForge — intent, policy, lifecycle, and audit layer
-
-InsForge defines what the ReleaseTruth agent is allowed and required to prove.
-
-The intent profile contains:
-
-- the impossible question;
-- required source systems;
-- minimum source count;
-- accepted risk levels;
-- accepted recommendations;
-- the rule for conflicting delivery and implementation evidence;
-- the required output schema;
-- audit and lifecycle metadata.
-
-A representative policy is:
-
-```yaml
-name: release-readiness-verification
-required_sources:
-  - Linear
-  - GitHub
-minimum_source_count: 2
-allowed_recommendations:
-  - GO
-  - REVIEW
-  - NO-GO
-conflict_rule: >-
-  A release cannot receive GO when a Done delivery claim is contradicted
-  by an open implementation blocker.
-```
-
-InsForge makes the agent governable: the release policy can evolve independently from the source connectors and inference implementation.
-
----
-
-## 7. The kill shot
-
-The demo proves that the answer depends on the combined graph.
-
-### Full cross-source run
-
-```text
-Linear + GitHub
-→ Done claim and open blocker retrieved together
-→ contradiction detected
-→ CRITICAL / NO-GO
-```
-
-### Single-source rerun
-
-```text
-Linear only
-→ Done claim remains
-→ implementation contradiction disappears
-→ answer becomes misleading or insufficient
-```
-
-or:
-
-```text
-GitHub only
-→ blocker remains
-→ no authoritative delivery claim to contradict
-→ the release-level conclusion is incomplete
-```
-
-The answer therefore degrades when either source is removed. This is not a hardcoded summary; it is a source-ablation demonstration of why cross-system retrieval is necessary.
-
----
-
-## 8. Working prototype
-
-The repository includes a reproducible local prototype that can run without external credentials:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python .\src\release_truth_agent.py --offline .\evidence\sample_hydradb_results.json
-```
-
-Expected result:
+### Cross-source result
 
 ```text
 Release risk: CRITICAL
 Recommendation: NO-GO
 ```
 
-The offline mode uses a captured evidence payload representing the live HydraDB result. It exists for reproducibility and judging reliability; the live HydraDB screenshots demonstrate the actual cross-source retrieval.
+The result is not based on the title or identifier of a specific issue. It follows from the policy that a Done delivery claim directly contradicted by an open engineering blocker is a critical release risk.
 
 ---
 
-## 9. Decision policy
+## 3. Thesis architecture
 
-ReleaseTruth uses a conservative release-governance policy.
+![ReleaseTruth thesis architecture](./release-truth-thesis-architecture.svg)
+
+```text
+Linear ─┐
+        ├──> HydraDB evidence bundle ───> ReleaseTruth Agent
+GitHub ─┘                                      │
+                                               ├── deterministic safety baseline
+                                               │
+                                               └── inference provider adapter
+                                                     ├── Ollama + qwen3.5:4b
+                                                     ├── Gemini
+                                                     ├── OpenAI
+                                                     └── Pipeshift (optional)
+                                                          │
+                                                          v
+                                              structured release verdict
+                                                          │
+                                                          v
+                                              InsForge policy + audit history
+```
+
+RocketRide remains available as an optional orchestration experiment but is not required for ReleaseTruth correctness.
+
+---
+
+## 4. Provider-independent inference
+
+The original prototype used Pipeshift as the planned inference layer. For the thesis, inference has been refactored behind a common provider interface so the experiment is not dependent on one commercial platform, one billing model, or one hosted endpoint.
+
+All providers implement the same logical operation:
+
+```text
+EvidenceRecord[] -> ModelVerdict
+```
+
+The supported provider adapters are:
+
+- `ollama` — primary local thesis baseline using `qwen3.5:4b`;
+- `gemini` — optional hosted comparison;
+- `openai` — optional hosted comparison;
+- `pipeshift` — optional OpenAI-compatible historical adapter.
+
+The common model-facing output contract is:
+
+```json
+{
+  "release_risk": "LOW | MEDIUM | HIGH | CRITICAL",
+  "recommendation": "GO | REVIEW | NO-GO",
+  "contradiction": "string",
+  "sources_used": ["Linear", "GitHub"],
+  "reasoning": "string"
+}
+```
+
+This makes model-to-model comparison possible without changing the rest of the ReleaseTruth system.
+
+---
+
+## 5. Decision modes
+
+ReleaseTruth supports three decision modes.
+
+### 5.1 Deterministic mode
+
+A policy-based rules engine produces the verdict with no LLM dependency. This is the reproducible baseline.
+
+### 5.2 Model mode
+
+The model output is authoritative. This mode is intended for research measurement of raw LLM decision quality.
+
+### 5.3 Guarded mode
+
+The deterministic engine remains authoritative for risk and recommendation while the model produces the evidence-grounded explanation. This is the default operational mode.
+
+Guarded mode allows model reasoning to be studied without allowing a malformed or inconsistent response to weaken the release gate.
+
+---
+
+## 6. Deterministic safety baseline
+
+The current policy implements four core cases:
 
 | Evidence state | Risk | Recommendation |
-|---|---:|---|
-| Delivery claim and implementation evidence agree; no blockers found | LOW | GO |
-| Evidence is incomplete, stale, or ambiguous | MEDIUM | REVIEW |
-| Significant unresolved implementation risk exists | HIGH | REVIEW or NO-GO |
-| A Done/approved claim is directly contradicted by an open release blocker | CRITICAL | NO-GO |
+|---|---|---|
+| Linear Done + GitHub open blocker | CRITICAL | NO-GO |
+| GitHub open blocker without matching Linear claim | HIGH | NO-GO |
+| One required source missing without known blocker | MEDIUM | REVIEW |
+| Linear and GitHub present with no contradiction | LOW | GO |
 
-The final recommendation is accompanied by the evidence and rationale so a release manager can understand and challenge the decision.
+The baseline deliberately prevents a single-source GO decision.
+
+This is important for the thesis because the deterministic engine provides a stable reference against which LLM behavior can be evaluated.
 
 ---
 
-## 10. Auditability and safety
+## 7. HydraDB cross-source evidence
+
+HydraDB was used to synchronize Linear and GitHub into the shared collection:
+
+```text
+default-tenant / release-truth-demo
+```
+
+The live query demonstrated that both contradictory records could be retrieved together.
+
+The source-ablation or kill-shot experiment then removed one source at a time:
+
+```text
+Linear + GitHub
+→ delivery claim + blocker visible
+→ contradiction provable
+
+Linear only
+→ Done claim remains
+→ blocker disappears
+
+GitHub only
+→ blocker remains
+→ official delivery commitment disappears
+```
+
+Read the full [HydraDB kill-shot walkthrough](HYDRADB_KILL_SHOT.md).
+
+The same ablation experiment is now reproducible in code through `scripts/run_ablation.py`.
+
+---
+
+## 8. InsForge policy and audit plane
+
+InsForge was verified as a live governance and audit layer.
+
+The production project contains:
+
+- intent profile `release-truth-v1`;
+- required sources `Linear` and `GitHub`;
+- explicit release policy;
+- fixed risk and recommendation vocabularies;
+- a stored `REL-6` `CRITICAL / NO-GO` analysis run.
+
+This allows ReleaseTruth policy to be treated as data rather than hidden prompt logic.
+
+Read the [InsForge control-plane walkthrough](INSFORGE_CONTROL_PLANE.md).
+
+For the thesis, InsForge can support policy-version experiments such as changing source requirements or release thresholds and measuring how verdicts change.
+
+---
+
+## 9. Ollama + Qwen primary baseline
+
+The primary thesis inference configuration is:
+
+```text
+Runtime: Ollama
+Model: qwen3.5:4b
+Temperature: 0
+Response format: JSON
+```
+
+This choice provides several research advantages:
+
+- reproducible local execution;
+- no dependence on hosted credits or rate limits;
+- no per-request inference cost;
+- stable model/version control;
+- privacy for future enterprise or synthetic release datasets;
+- easy comparison with other models using the same provider contract.
+
+The Ollama adapter calls the local `/api/chat` endpoint and requests JSON output.
+
+---
+
+## 10. Reproducible execution
+
+### Install
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+```
+
+### Deterministic baseline
+
+```powershell
+python .\src\release_truth_agent.py `
+  --provider ollama `
+  --decision-mode deterministic `
+  --evidence .\evidence\sample_hydradb_results.json
+```
+
+### Local Qwen guarded mode
+
+```powershell
+ollama pull qwen3.5:4b
+python .\src\release_truth_agent.py `
+  --provider ollama `
+  --decision-mode guarded `
+  --evidence .\evidence\sample_hydradb_results.json
+```
+
+### Raw local model mode
+
+```powershell
+python .\src\release_truth_agent.py `
+  --provider ollama `
+  --decision-mode model `
+  --evidence .\evidence\sample_hydradb_results.json
+```
+
+### Source ablation
+
+```powershell
+$env:PYTHONPATH="src"
+python .\scripts\run_ablation.py --provider deterministic --decision-mode deterministic
+python .\scripts\run_ablation.py --provider ollama --decision-mode model
+python .\scripts\run_ablation.py --provider ollama --decision-mode guarded
+```
+
+### Tests
+
+```powershell
+pytest
+```
+
+---
+
+## 11. Candidate thesis experiments
+
+ReleaseTruth can support controlled experiments in several dimensions.
+
+### 11.1 Source ablation
+
+Compare all-source, Linear-only, and GitHub-only evidence.
+
+Potential measurements:
+
+- answerability;
+- false-ready rate;
+- release-verdict changes;
+- explanation groundedness.
+
+### 11.2 Model-provider consistency
+
+Run the same evidence through:
+
+- Ollama / Qwen;
+- Gemini;
+- OpenAI;
+- Pipeshift when available.
+
+Potential measurements:
+
+- risk-class agreement;
+- recommendation agreement;
+- reasoning consistency;
+- JSON validity;
+- latency;
+- cost.
+
+### 11.3 Guarded versus raw-agent decisioning
+
+Compare:
+
+- deterministic policy baseline;
+- raw model verdict;
+- guarded model explanation with deterministic gate.
+
+This can measure whether LLM reasoning improves explanation quality without introducing unsafe release decisions.
+
+### 11.4 Policy sensitivity
+
+Modify InsForge policy parameters such as required sources or conflict rules and evaluate whether the system reacts consistently.
+
+### 11.5 Evidence perturbation
+
+Resolve the GitHub blocker, remove the Linear Done claim, change issue priority, or introduce stale evidence and verify that the verdict changes appropriately.
+
+---
+
+## 12. Candidate evaluation metrics
+
+Possible thesis metrics include:
+
+- verdict accuracy;
+- false-ready rate;
+- false-block rate;
+- precision and recall for contradiction detection;
+- source-groundedness;
+- provenance completeness;
+- model agreement with deterministic policy;
+- provider-to-provider agreement;
+- structured-output validity;
+- latency;
+- token usage;
+- inference cost;
+- source-ablation degradation;
+- policy sensitivity.
+
+---
+
+## 13. Safety and auditability
 
 ReleaseTruth is designed for high-trust operational use.
 
-Every decision should preserve:
+Each decision should preserve:
 
 - release identifier;
-- workflow run identifier;
-- policy version;
 - timestamp;
-- sources requested and sources retrieved;
-- evidence excerpts and source links;
-- retrieval scores;
-- model/provider metadata;
-- risk and recommendation;
-- human approval or override, when applicable.
+- source scope;
+- evidence records;
+- policy version;
+- deterministic baseline;
+- model provider and model identifier;
+- decision mode;
+- model/baseline agreement;
+- final risk and recommendation;
+- human approval or override when applicable.
 
-The system does not automatically modify external systems in the core demo. Future remediation actions are designed as explicit, human-approved operations.
-
-No API key, private token, or secret is committed to the repository. Runtime credentials are supplied through environment variables or managed secrets.
+The core system does not automatically modify external systems. Remediation actions should remain human-approved and auditable.
 
 ---
 
-## 11. Why this matters
+## 14. Historical platform integrations
+
+The repository retains artifacts from the original hackathon prototype:
+
+- HydraDB live cross-source retrieval and kill-shot screenshots;
+- InsForge live intent and audit records;
+- RocketRide webhook/orchestration experiments;
+- Pipeshift serverless model configuration and optional adapter.
+
+These are valuable as implementation history and future comparison paths, but the thesis artifact no longer depends on Pipeshift credits or RocketRide availability.
+
+---
+
+## 15. Why ReleaseTruth matters
 
 ReleaseTruth changes release management from status aggregation to evidence verification.
 
-### Operational impact
+Potential operational impact includes:
 
-- Prevent false-ready releases.
-- Reduce production incidents caused by incomplete implementation.
-- Give release managers a single evidence-backed decision.
-- Expose contradictions before a deployment begins.
-- Reduce time spent manually reconciling planning and engineering tools.
+- preventing false-ready releases;
+- reducing incidents caused by incomplete implementation;
+- exposing contradictions before deployment;
+- reducing manual reconciliation across planning and engineering systems;
+- creating an auditable definition of done;
+- supporting release-governance research in safety-critical or regulated environments.
 
-### Organizational impact
-
-- Improve trust between product, engineering, release, and operations teams.
-- Create an auditable definition of done.
-- Make release decisions repeatable rather than personality-driven.
-- Provide a policy layer that can support regulated or safety-critical environments.
+The same architecture can later incorporate CI, deployment, incident, observability, Slack, Jira, or change-management evidence.
 
 ---
 
-## 12. Differentiation
-
-ReleaseTruth is not another generic project-status chatbot.
-
-Its differentiators are:
-
-1. **Cross-source contradiction detection** rather than single-source summarization.
-2. **Operational decisions** rather than open-ended prose.
-3. **Source ablation** that proves the answer depends on multiple systems.
-4. **Explicit policy and intent management** rather than hidden prompt logic.
-5. **Evidence-level auditability** suitable for enterprise release governance.
-
----
-
-## 13. Current verification status
-
-This section should be updated immediately before the repository is made public.
-
-| Component | Verified state |
-|---|---|
-| Local ReleaseTruth agent | Runs successfully and returns `CRITICAL / NO-GO` from captured evidence |
-| HydraDB | Linear and GitHub connected to one shared collection; cross-source contradiction retrieved live |
-| RocketRide Cloud | Cloud webhook pipeline deployed and successfully invoked |
-| Pipeshift | Specialized inference endpoint and final workflow wiring are being completed |
-| InsForge | Intent profile and final runtime integration are being completed |
-| Public repository | Kept private during development; will be made public for submission |
-
-This status table is intentionally explicit so the final submission never claims functionality that has not been demonstrated.
-
----
-
-## 14. Demo plan
-
-### Ninety-second product demonstration
-
-**0–15 seconds — Problem**  
-Show the Linear issue marked `Done` and the GitHub issue marked `Open / Release blocker`.
-
-**15–45 seconds — Cross-source answer**  
-Run or display the HydraDB query against `release-truth-demo`. Show both records and explain that the combined evidence produces `CRITICAL / NO-GO`.
-
-**45–70 seconds — Kill shot**  
-Rerun with one source removed. Show that the contradiction disappears or the answer becomes insufficient.
-
-**70–90 seconds — Architecture and impact**  
-Explain that RocketRide orchestrates the request, InsForge governs intent and policy, HydraDB supplies cross-source truth, and Pipeshift produces the structured explanation.
-
----
-
-## 15. Future roadmap
-
-ReleaseTruth can grow into a release command center with:
-
-- Jira, Slack, Jenkins, deployment, incident, and observability connectors;
-- historical release-risk learning;
-- CI/CD quality-gate enforcement;
-- human-approved remediation actions;
-- release history and policy editing in InsForge;
-- confidence calibration and evaluation datasets;
-- cost and usage metering;
-- enterprise multi-team isolation and compliance controls.
-
-The same architecture can be applied to aerospace, automotive, robotics, healthcare, finance, and other environments where a false-ready decision can be expensive or unsafe.
-
----
-
-## 16. Submission summary
-
-**Working prototype:** Local agent plus live HydraDB cross-source evidence and RocketRide webhook validation.  
-**Source code:** This repository, made public at submission time.  
-**Project description:** This document.  
-**Pitch deck/video:** Architecture diagram and three-minute presentation materials in the `docs/` directory.
-
-ReleaseTruth delivers a simple but consequential promise:
+## 16. Core principle
 
 > **Do not release because one system says Done. Release when the evidence agrees.**
