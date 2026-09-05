@@ -24,24 +24,36 @@ class OpenAICompatibleProvider(InferenceProvider):
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
 
-    def evaluate(self, records: list[EvidenceRecord]) -> ModelVerdict:
-        response = requests.post(
+    def _request(self, records: list[EvidenceRecord], *, structured: bool) -> requests.Response:
+        body = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": evidence_prompt(records)},
+            ],
+            "temperature": 0,
+        }
+        if structured:
+            body["response_format"] = {"type": "json_object"}
+
+        return requests.post(
             f"{self.base_url}/chat/completions",
             headers={
                 "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
             },
-            json={
-                "model": self.model,
-                "messages": [
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": evidence_prompt(records)},
-                ],
-                "temperature": 0,
-                "response_format": {"type": "json_object"},
-            },
+            json=body,
             timeout=120,
         )
+
+    def evaluate(self, records: list[EvidenceRecord]) -> ModelVerdict:
+        response = self._request(records, structured=True)
+
+        # Some OpenAI-compatible providers do not implement response_format.
+        # Retry once without it while keeping the prompt's strict JSON contract.
+        if response.status_code in {400, 404, 422}:
+            response = self._request(records, structured=False)
+
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
         return ModelVerdict.model_validate(json.loads(content))
