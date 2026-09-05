@@ -4,6 +4,21 @@
 
 Evaluate whether a GenAI-assisted Build, Release, and Integration (BRI) agent can detect cross-system release contradictions accurately, reproducibly, and safely enough to support operational release decisions.
 
+## Verified baseline status
+
+The first local thesis baseline was successfully verified on **2026-09-05** using Ollama with `qwen3.5:4b` in guarded mode.
+
+Observed result for the `REL-6` contradiction scenario:
+
+```text
+Deterministic baseline: CRITICAL / NO-GO
+Guarded qwen3.5:4b verdict: CRITICAL / NO-GO
+model_agrees_with_baseline: true
+Regression tests: 4 passed
+```
+
+The model was warmed before evaluation with thinking disabled and returned `READY`. This establishes a reproducible local baseline before provider-comparison experiments begin. See [VERIFIED_BASELINE_RUN_2026-09-05.md](VERIFIED_BASELINE_RUN_2026-09-05.md).
+
 ## Core hypotheses
 
 ### H1 — Cross-source evidence improves release decision quality
