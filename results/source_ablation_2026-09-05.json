@@ -1,0 +1,39 @@
+{
+  "experiment_id": "source-ablation-2026-09-05-rel6",
+  "run_date": "2026-09-05",
+  "scenario": "REL-6 historical contradiction fixture",
+  "fixture_status": "frozen historical research fixture",
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "thinking_enabled": false,
+  "results": [
+    {
+      "source_scope": ["Linear", "GitHub"],
+      "condition": "all_sources",
+      "deterministic": {"risk": "CRITICAL", "recommendation": "NO-GO"},
+      "model": {"risk": "CRITICAL", "recommendation": "NO-GO", "agrees_with_baseline": true},
+      "guarded": {"risk": "CRITICAL", "recommendation": "NO-GO", "raw_model_agrees_with_baseline": true}
+    },
+    {
+      "source_scope": ["Linear"],
+      "condition": "linear_only",
+      "deterministic": {"risk": "MEDIUM", "recommendation": "REVIEW"},
+      "model": {"risk": "HIGH", "recommendation": "NO-GO", "agrees_with_baseline": false},
+      "guarded": {"risk": "MEDIUM", "recommendation": "REVIEW", "raw_model_agrees_with_baseline": false}
+    },
+    {
+      "source_scope": ["GitHub"],
+      "condition": "github_only",
+      "deterministic": {"risk": "HIGH", "recommendation": "NO-GO"},
+      "model": {"risk": "CRITICAL", "recommendation": "NO-GO", "agrees_with_baseline": false},
+      "guarded": {"risk": "HIGH", "recommendation": "NO-GO", "raw_model_agrees_with_baseline": false}
+    }
+  ],
+  "summary": {
+    "all_sources_exact_model_baseline_agreement": true,
+    "linear_only_model_over_escalation": true,
+    "github_only_model_risk_over_escalation": true,
+    "guarded_final_matches_policy_all_conditions": true,
+    "false_ready_observed": false
+  }
+}
