@@ -16,23 +16,27 @@ Updated: 2026-12-05. This is the current completion checklist. The older roadmap
 
 ## 📋 Completion requirements
 
+**Status legend:** 🟢 **Complete** = implemented and verified for the stated checkpoint · 🟡 **Partial** = some work exists, acceptance gaps remain · ⚪ **Pending** = required work is not yet completed.
+
+**At a glance:** 🟢 **2 complete** · 🟡 **6 partial** · ⚪ **7 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the current branch checkpoint; PR #7 is not yet merged.
+
 | Work | Status | Acceptance evidence |
 |---|---|---|
-| Scope reconciliation | Partial | This tracker defines scope; reconcile older issue checkboxes as each acceptance criterion is verified |
-| Release/item matching | Implemented, rules-v2 | Explicit IDs; unrelated Done item cannot create contradiction; mixed/unlinked bundles REVIEW |
-| Guarded failure handling | Implemented | Transport/configuration/JSON/schema failures preserve baseline; raw-model failures remain failures |
-| Explanation grounding | Partial | Operational explanation remains deterministic; model claims retained separately and still need factual-support evaluation |
-| Freshness and richer evidence policy | Pending | Timestamps, stale/contradictory evidence rules, policy-relevant perturbations and tests |
-| Labeled dataset | Pending | At least 30 scenarios: 10 contradiction, 10 clean, 5 incomplete, 5 ambiguous/adversarial; labels and rationales reviewed independently of model outputs |
-| Experiment runner | Partial | Existing ablation runner; add dataset batches, empty-source condition, repeats, raw responses, policy/model/prompt versions |
-| Evaluation report | Pending | Accuracy, precision/recall/F1, false-ready/false-block denominators, confusion matrices, grounding, schema validity, repeatability, latency and limitations |
-| Runtime retrieval | Partial | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
-| Policy and persistence | Partial | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
-| API and Command Center | Pending | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
-| Safe remediation | Pending | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
-| Tests and CI | Partial | 24 offline tests at this checkpoint; integration/contract/mutation coverage, lint/type/secret checks and instrumentation remain |
-| Public release | Pending | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
-| Thesis evidence package | Pending | Research-question/metric/artifact matrix, findings and limitations, final report material and Google Slides with speaker notes |
+| Scope reconciliation | 🟡 **Partial** | This tracker defines scope; reconcile older issue checkboxes as each acceptance criterion is verified |
+| Release/item matching | 🟢 **Complete: rules-v2** | Explicit IDs; unrelated Done item cannot create contradiction; mixed/unlinked bundles REVIEW |
+| Guarded failure handling | 🟢 **Complete: checkpoint** | Transport/configuration/JSON/schema failures preserve baseline; raw-model failures remain failures |
+| Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; model claims retained separately and still need factual-support evaluation |
+| Freshness and richer evidence policy | ⚪ **Pending** | Timestamps, stale/contradictory evidence rules, policy-relevant perturbations and tests |
+| Labeled dataset | ⚪ **Pending** | At least 30 scenarios: 10 contradiction, 10 clean, 5 incomplete, 5 ambiguous/adversarial; labels and rationales reviewed independently of model outputs |
+| Experiment runner | 🟡 **Partial** | Existing ablation runner; add dataset batches, empty-source condition, repeats, raw responses, policy/model/prompt versions |
+| Evaluation report | ⚪ **Pending** | Accuracy, precision/recall/F1, false-ready/false-block denominators, confusion matrices, grounding, schema validity, repeatability, latency and limitations |
+| Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
+| Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
+| API and Command Center | ⚪ **Pending** | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
+| Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
+| Tests and CI | 🟡 **Partial** | 24 offline tests at this checkpoint; integration/contract/mutation coverage, lint/type/secret checks and instrumentation remain |
+| Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
+| Thesis evidence package | ⚪ **Pending** | Research-question/metric/artifact matrix, findings and limitations, final report material and Google Slides with speaker notes |
 
 ## 🔗 Mapping to existing plans
 
