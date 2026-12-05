@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" role="img" aria-labelledby="title desc"><title id="title">Completion map | Evidence before expansion</title><desc id="desc">Status reflects repository artifacts, not a claim of full product completion.</desc><rect width="1080" height="680" rx="24" fill="#24182B"/>
+<style>text{font-family:Arial,Helvetica,sans-serif} .title{font-size:36px;font-weight:700;fill:#FFF7EF}.sub{font-size:18px;fill:#E5CCD9}</style>
+<text x="40" y="58" class="title">Completion map | Evidence before expansion</text>
+<text x="40" y="92" class="sub">Status reflects repository artifacts, not a claim of full product completion.</text>
+<rect x="40" y="130" width="480" height="140" rx="14" fill="#DAF0E7" stroke="#4B8571" stroke-width="3"/>
+<text x="60" y="165" fill="#214E40" font-size="21" font-weight="700">01 / Historical evidence</text>
+<text x="60" y="195" fill="#214E40" font-size="17">September baseline and source ablation</text>
+<text x="60" y="221" fill="#214E40" font-size="17">InsForge records and screenshots</text>
+<text x="60" y="247" fill="#214E40" font-size="17">PRESERVE: original fixtures and results</text>
+<rect x="560" y="130" width="480" height="140" rx="14" fill="#DAF0E7" stroke="#39735C" stroke-width="3"/>
+<text x="580" y="165" fill="#214E40" font-size="21" font-weight="700">02 / Current core checkpoint</text>
+<text x="580" y="195" fill="#214E40" font-size="17">Explicit linking and guarded fallback</text>
+<text x="580" y="221" fill="#214E40" font-size="17">24 offline tests + CLI/ablation checks</text>
+<text x="580" y="247" fill="#214E40" font-size="17">IMPLEMENTED: rules-v2 branch checkpoint</text>
+<rect x="40" y="305" width="480" height="140" rx="14" fill="#FFF0CD" stroke="#B68127" stroke-width="3"/>
+<text x="60" y="340" fill="#65420F" font-size="21" font-weight="700">03 / Research evaluation</text>
+<text x="60" y="370" fill="#65420F" font-size="17">30 labeled scenarios and repeated runs</text>
+<text x="60" y="396" fill="#65420F" font-size="17">Grounding, false-ready rate and latency</text>
+<text x="60" y="422" fill="#65420F" font-size="17">PENDING: broader empirical conclusions</text>
+<rect x="560" y="305" width="480" height="140" rx="14" fill="#FFF0CD" stroke="#B68127" stroke-width="3"/>
+<text x="580" y="340" fill="#65420F" font-size="21" font-weight="700">04 / Runtime integration</text>
+<text x="580" y="370" fill="#65420F" font-size="17">Retrieval normalization and provenance</text>
+<text x="580" y="396" fill="#65420F" font-size="17">Versioned policies and immutable audit</text>
+<text x="580" y="422" fill="#65420F" font-size="17">PARTIAL: end-to-end verification remains</text>
+<rect x="40" y="480" width="480" height="140" rx="14" fill="#FFF0CD" stroke="#B68127" stroke-width="3"/>
+<text x="60" y="515" fill="#65420F" font-size="21" font-weight="700">05 / Product experience</text>
+<text x="60" y="545" fill="#65420F" font-size="17">API, Command Center and safe actions</text>
+<text x="60" y="571" fill="#65420F" font-size="17">History, approvals and mode indicators</text>
+<text x="60" y="597" fill="#65420F" font-size="17">PENDING: application delivery</text>
+<rect x="560" y="480" width="480" height="140" rx="14" fill="#F1E3F3" stroke="#9D5C9D" stroke-width="3"/>
+<text x="580" y="515" fill="#4A254C" font-size="21" font-weight="700">06 / Research + public release</text>
+<text x="580" y="545" fill="#4A254C" font-size="17">Evidence matrix, report and presentation</text>
+<text x="580" y="571" fill="#4A254C" font-size="17">Public demo, walkthrough and v1.0.0</text>
+<text x="580" y="597" fill="#4A254C" font-size="17">PENDING: final packaging</text>
+</svg>
