@@ -10,13 +10,13 @@
 <rect x="560" y="130" width="480" height="140" rx="14" fill="#E6F0EA" stroke="#39734C" stroke-width="3"/>
 <text x="580" y="165" fill="#254331" font-size="21" font-weight="700">02 / Current core checkpoint</text>
 <text x="580" y="195" fill="#254331" font-size="17">Explicit linking and guarded fallback</text>
-<text x="580" y="221" fill="#254331" font-size="17">24 offline tests + CLI/ablation checks</text>
+<text x="580" y="221" fill="#254331" font-size="17">55 offline tests + conformance checks</text>
 <text x="580" y="247" fill="#254331" font-size="17">IMPLEMENTED: rules-v2 branch checkpoint</text>
 <rect x="40" y="305" width="480" height="140" rx="14" fill="#FFF1CC" stroke="#9A6A12" stroke-width="3"/>
 <text x="60" y="340" fill="#65420F" font-size="21" font-weight="700">03 / Research evaluation</text>
-<text x="60" y="370" fill="#65420F" font-size="17">30 labeled scenarios and repeated runs</text>
-<text x="60" y="396" fill="#65420F" font-size="17">Grounding, false-ready rate and latency</text>
-<text x="60" y="422" fill="#65420F" font-size="17">PENDING: broader empirical conclusions</text>
+<text x="60" y="370" fill="#65420F" font-size="17">30 draft cases + 120 offline conditions</text>
+<text x="60" y="396" fill="#65420F" font-size="17">Model runs and human review remain</text>
+<text x="60" y="422" fill="#65420F" font-size="17">PARTIAL: development checks only</text>
 <rect x="560" y="305" width="480" height="140" rx="14" fill="#FFF1CC" stroke="#9A6A12" stroke-width="3"/>
 <text x="580" y="340" fill="#65420F" font-size="21" font-weight="700">04 / Runtime integration</text>
 <text x="580" y="370" fill="#65420F" font-size="17">Retrieval normalization and provenance</text>

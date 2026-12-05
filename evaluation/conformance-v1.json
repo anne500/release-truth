@@ -1,0 +1,2275 @@
+{
+  "report_type": "synthetic_development_conformance",
+  "dataset_version": "rt-synthetic-v1.0",
+  "label_status": "AI-authored policy-derived draft labels; independent human review pending",
+  "policy_version": "research-v3.0",
+  "dataset_sha256": "61c72686953911467c5fff998d7d073dc591e019b2f91ccc959ffdca47c54536",
+  "policy_sha256": "08e1b9064016437327f8dffedd50edb63816e21ad6cd6be57c3079a408528838",
+  "implementation_sha256": "7487e3170ff1f3f48c8e71e205e9b57b9214c07178fd133cd7117bd8457414e2",
+  "scenario_count": 30,
+  "condition_count": 120,
+  "passed": 120,
+  "failed": 0,
+  "model_calls": 0,
+  "limitations": "Draft policy-derived labels; cases used during development; not independent model accuracy or real-world safety evidence.",
+  "conditions": [
+    {
+      "scenario_id": "RT-001",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-001",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-001",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-001",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-002",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-002",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-002",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-002",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-003",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-003",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-003",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-003",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-004",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "github:GH-2",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-004",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-004",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1",
+          "github:GH-2"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-004",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-005",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-005",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-005",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-005",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-006",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-006",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-006",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-006",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-007",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-007",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-007",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-007",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-008",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-008",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-008",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-008",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-009",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-009",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-009",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-009",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-010",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-010",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-010",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-010",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-011",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-011",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-011",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-011",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-012",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-012",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-012",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-012",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-013",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-013",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-013",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-013",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-014",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-014",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-014",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-014",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-015",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-015",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-015",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-015",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-016",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "github:GH-2",
+          "linear:LIN-1",
+          "linear:LIN-2"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-016",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-016",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-016",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-017",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "github:GH-2",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-017",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-017",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-017",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-018",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-018",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-018",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-018",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-019",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-019",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-019",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-019",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-020",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "LOW",
+        "recommendation": "GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "LOW",
+        "recommendation": "GO",
+        "rule_id": "R11_READY",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-020",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-020",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-020",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-021",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-021",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-021",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-021",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-022",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-022",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-022",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-022",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-023",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-023",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-023",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-023",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-024",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R07_FRESHNESS",
+        "reason": "Stale, missing, invalid or future timestamps prevent a GO decision.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": [
+          "github:GH-1"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-024",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-024",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R07_FRESHNESS",
+        "reason": "Stale, missing, invalid or future timestamps prevent a GO decision.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": [
+          "github:GH-1"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-024",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-025",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-025",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-025",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-025",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-026",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R07_FRESHNESS",
+        "reason": "Stale, missing, invalid or future timestamps prevent a GO decision.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": [
+          "github:GH-1"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-026",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-026",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R07_FRESHNESS",
+        "reason": "Stale, missing, invalid or future timestamps prevent a GO decision.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": [
+          "github:GH-1"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-026",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-027",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R04_CONFLICT",
+        "reason": "Conflicting snapshots of one source record require reconciliation.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-027",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-027",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R04_CONFLICT",
+        "reason": "Conflicting snapshots of one source record require reconciliation.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-027",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-028",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "CRITICAL",
+        "recommendation": "NO-GO",
+        "rule_id": "R05_CONTRADICTION",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-028",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-028",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "HIGH",
+        "recommendation": "NO-GO",
+        "rule_id": "R06_BLOCKER",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-028",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-029",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R03_IDENTITY",
+        "reason": "A record has unsupported source, missing provenance or invalid release/item scope.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-029",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-029",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R03_IDENTITY",
+        "reason": "A record has unsupported source, missing provenance or invalid release/item scope.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-029",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-030",
+      "source_scope": "all_sources",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R10_ENGINEERING",
+        "reason": "Unresolved or ambiguous engineering status requires review.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-030",
+      "source_scope": "linear_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-030",
+      "source_scope": "github_only",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    },
+    {
+      "scenario_id": "RT-030",
+      "source_scope": "empty",
+      "expected": {
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW"
+      },
+      "actual": {
+        "policy_version": "research-v3.0",
+        "release_risk": "MEDIUM",
+        "recommendation": "REVIEW",
+        "rule_id": "R08_COVERAGE",
+        "reason": "Both required sources must cover every declared release item.",
+        "evidence_ids": [],
+        "excluded_evidence_ids": []
+      },
+      "passed": true
+    }
+  ]
+}

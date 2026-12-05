@@ -1,5 +1,9 @@
 # ReleaseTruth Thesis Experiment Plan
 
+## Current preparation checkpoint
+
+The versioned [research-v3 policy](RESEARCH_POLICY_V3.md) and [30-scenario protocol](../evaluation/PROTOCOL_V1.md) now provide an offline development set with four source scopes. Draft labels await independent human review. These preparation checks do not establish the hypotheses below.
+
 ## Research objective
 
 Evaluate whether a GenAI-assisted Build, Release, and Integration (BRI) agent can detect cross-system release contradictions accurately, reproducibly, and safely enough to support operational release decisions.

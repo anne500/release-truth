@@ -1,0 +1,10 @@
+{
+  "policy_version": "research-v3.0",
+  "max_age_seconds": 86400,
+  "future_tolerance_seconds": 300,
+  "required_sources": ["linear", "github"],
+  "blocker_priorities": ["blocker", "release blocker"],
+  "github_open_statuses": ["open", "reopened", "in progress", "todo", "to do"],
+  "github_closed_statuses": ["closed", "resolved", "done"],
+  "linear_complete_statuses": ["done"]
+}

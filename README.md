@@ -141,11 +141,17 @@ Provider adapters exist; this is not a claim that all providers have been evalua
 <a id="verification"></a>
 ## 🧪 Verification and results
 
+**New research checkpoint:** [policy v3](docs/RESEARCH_POLICY_V3.md) · [30-case register](evaluation/SCENARIO_REGISTER.md) · [protocol and reviewer materials](evaluation/PROTOCOL_V1.md) · [verification record](docs/verification/RESEARCH_PREPARATION_20261205.md). The opt-in offline evaluator does not change the rules-v2 CLI.
+
+```powershell
+python scripts/evaluate_research.py --output evaluation/conformance-v1.json
+```
+
 | Checkpoint | Evidence | Boundary |
 |---|---|---|
 | 🌿 September local baseline | Qwen and deterministic `CRITICAL / NO-GO`; four tests recorded | Historical rules-v1, one golden scenario |
 | 🛡️ December core checkpoint | **24 offline tests passed**; deterministic CLI and ablation passed | Engineering verification on Linux, no fresh live-model run |
-| 🔬 Broader research evaluation | Planned minimum of **30 labeled scenarios** | Pending; no broad accuracy claim yet |
+| 🧪 Research preparation | **30 draft scenarios**, **120/120 offline conditions**, **55 tests passed** | Synthetic development checks; human review and model experiments pending |
 
 ```powershell
 pytest
@@ -228,7 +234,7 @@ These are historical captures, not a live service-status dashboard.
 
 ## ⚠️ Current boundaries
 
-- Freshness, complete release-item inventory, and live relationship normalization are not yet established by the core tests.
+- The opt-in research-v3 evaluator checks freshness and declared inventory; the default rules-v2 CLI does not. Actual release inventory completeness and live relationship normalization remain unverified.
 - GO applies to supplied matched items under rules-v2; it does not certify a whole real release.
 - Runtime policy loading, automatic immutable persistence, the Command Center, and public deployment remain incomplete.
 - Original unlinked fixtures return REVIEW under rules-v2. Use the historical commit to reproduce rules-v1 behavior.

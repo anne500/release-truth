@@ -18,7 +18,7 @@ Updated: 2026-12-05. This is the current completion checklist. The older roadmap
 
 **Status legend:** 🟢 **Complete** = implemented and verified for the stated checkpoint · 🟡 **Partial** = some work exists, acceptance gaps remain · ⚪ **Pending** = required work is not yet completed.
 
-**At a glance:** 🟢 **2 complete** · 🟡 **6 partial** · ⚪ **7 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the current branch checkpoint; PR #7 is not yet merged.
+**At a glance:** 🟢 **2 complete** · 🟡 **8 partial** · ⚪ **5 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the current branch checkpoint; PR #7 is not yet merged.
 
 | Work | Status | Acceptance evidence |
 |---|---|---|
@@ -26,15 +26,15 @@ Updated: 2026-12-05. This is the current completion checklist. The older roadmap
 | Release/item matching | 🟢 **Complete: rules-v2** | Explicit IDs; unrelated Done item cannot create contradiction; mixed/unlinked bundles REVIEW |
 | Guarded failure handling | 🟢 **Complete: checkpoint** | Transport/configuration/JSON/schema failures preserve baseline; raw-model failures remain failures |
 | Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; model claims retained separately and still need factual-support evaluation |
-| Freshness and richer evidence policy | ⚪ **Pending** | Timestamps, stale/contradictory evidence rules, policy-relevant perturbations and tests |
-| Labeled dataset | ⚪ **Pending** | At least 30 scenarios: 10 contradiction, 10 clean, 5 incomplete, 5 ambiguous/adversarial; labels and rationales reviewed independently of model outputs |
-| Experiment runner | 🟡 **Partial** | Existing ablation runner; add dataset batches, empty-source condition, repeats, raw responses, policy/model/prompt versions |
+| Freshness and richer evidence policy | 🟡 **Partial** | [Research v3](RESEARCH_POLICY_V3.md) implements fixed-clock freshness, declared inventory and conflicts offline; human validation and operational integration remain |
+| Labeled dataset | 🟡 **Partial** | [30 draft scenarios](../evaluation/SCENARIO_REGISTER.md), four scopes each; labels and rationales are AI-authored, independent review pending |
+| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions including empty evidence; model integration, repetitions and raw-provider records remain |
 | Evaluation report | ⚪ **Pending** | Accuracy, precision/recall/F1, false-ready/false-block denominators, confusion matrices, grounding, schema validity, repeatability, latency and limitations |
 | Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
 | Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
 | API and Command Center | ⚪ **Pending** | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
 | Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
-| Tests and CI | 🟡 **Partial** | 24 offline tests at this checkpoint; integration/contract/mutation coverage, lint/type/secret checks and instrumentation remain |
+| Tests and CI | 🟡 **Partial** | 55 offline tests across the core and research policy; 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
 | Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
 | Thesis evidence package | ⚪ **Pending** | Research-question/metric/artifact matrix, findings and limitations, final report material and Google Slides with speaker notes |
 
@@ -54,9 +54,15 @@ The current README supersedes the older requirement for mandatory Pipeshift/Rock
 ## ▶ Next order
 
 1. Review and merge the rules-v2 checkpoint after CI passes.
-2. Define freshness/policy semantics and freeze the 30-scenario protocol before model experiments.
-3. Run versioned experiments and publish an evidence matrix and failure analysis.
+2. Review the [versioned policy](RESEARCH_POLICY_V3.md) and [30-case protocol](../evaluation/PROTOCOL_V1.md); collect independent ratings before model experiments.
+3. Integrate the reviewed research policy into model/guarded execution, then run versioned experiments and publish an evidence matrix and failure analysis.
 4. Complete runtime retrieval, policy and audit persistence.
 5. Complete API/UI, actions, deployment, media and release acceptance criteria.
 
 No fresh Ollama or hosted-model experiment was run for this checkpoint. Offline tests are engineering checks, not the 30-scenario research evaluation.
+
+## 🧪 Research preparation checkpoint
+
+[Verification](verification/RESEARCH_PREPARATION_20261205.md) · [Protocol](../evaluation/PROTOCOL_V1.md) · [Draft-label-free review inputs](../evaluation/review-inputs-v1.json) · [Blank ratings](../evaluation/review-ratings-v1.csv)
+
+The research-v3 path is opt-in and offline. The default CLI remains rules-v2. No new model experiment or human rating is claimed.

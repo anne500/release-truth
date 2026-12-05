@@ -10,7 +10,7 @@
 <rect x="385" y="130" width="310" height="160" rx="14" fill="#E6F0EA" stroke="#39734C" stroke-width="3"/>
 <text x="405" y="165" fill="#254331" font-size="21" font-weight="700">02 / Inspect</text>
 <text x="405" y="195" fill="#254331" font-size="17">Rules-v2 safety checkpoint</text>
-<text x="405" y="221" fill="#254331" font-size="17">24 offline tests recorded</text>
+<text x="405" y="221" fill="#254331" font-size="17">55 offline tests recorded</text>
 <text x="405" y="247" fill="#254331" font-size="17">Original evidence preserved</text>
 <rect x="730" y="130" width="310" height="160" rx="14" fill="#F0F5D5" stroke="#829900" stroke-width="3"/>
 <text x="750" y="165" fill="#394500" font-size="21" font-weight="700">03 / Investigate</text>

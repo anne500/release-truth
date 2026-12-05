@@ -29,3 +29,6 @@ jobs:
             --provider ollama \
             --decision-mode deterministic \
             --evidence evidence/linked_hydradb_results.json
+
+      - name: Check versioned research-policy conformance (offline)
+        run: python scripts/evaluate_research.py
