@@ -1,6 +1,6 @@
 # 🛡️ Core safety checkpoint: 2026-12-05
 
-[💜 Project home](../../README.md) · [🧭 Completion tracker](../COMPLETION_TRACKER.md)
+[🔥 Project home](../../README.md) · [🧭 Completion tracker](../COMPLETION_TRACKER.md)
 
 ![Guarded workflow: successful inference retains a separate model record; handled failures return a degraded baseline.](../assets/guarded-workflow.svg)
 

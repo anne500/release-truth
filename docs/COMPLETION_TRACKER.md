@@ -2,7 +2,7 @@
 
 Updated: 2026-12-05. This is the current completion checklist. The older roadmap and issues remain historical planning references; an unchecked issue alone is not evidence that no implementation exists.
 
-[💜 Project home](../README.md) · [🎨 Visual guide](VISUAL_GUIDE.md)
+[🔥 Project home](../README.md) · [🎨 Visual guide](VISUAL_GUIDE.md)
 
 ![ReleaseTruth completion map with explicit status labels.](assets/completion-map.svg)
 

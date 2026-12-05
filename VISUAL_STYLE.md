@@ -1,17 +1,19 @@
 # 🎨 ReleaseTruth visual identity
 
-**Theme: Truth before release.** A repository-specific identity celebrating the Agents You Love 2 hackathon origin. This is not official event branding and is deliberately distinct from the Darsh Shah learning series.
+**Theme: Truth before release.** Inspired by the poster on the [Agents You Love 2 event page](https://www.aivalley.io/events/agents-you-love-2-hackathon), July 28, 2026, San Francisco. The poster uses a dark city backdrop, orange and white type, and a small lime accent. The hex values below are our accessible documentation adaptation, not sampled or official brand specifications.
 
 | Role | Color | Hex | Use |
 |---|---|---|---|
-| 💜 Foundation | Midnight plum | `#24182B` | Diagram canvas, strong visual identity |
-| 🔥 Evidence processing | Coral | `#E76F51` | Inputs, relationship matching, provenance |
-| 📜 Reading surface | Warm ivory | `#FFF7EF` | High-contrast titles and light surfaces |
-| 🧠 Model reasoning | Orchid | `#9D5C9D` | Inference and research comparisons |
-| 🌿 Preserved evidence | Muted mint | `#4B8571` | Stored artifacts and recorded results |
-| 🟡 Review / pending | Honey | `#B68127` | Incomplete work, uncertainty, gates |
-| ✅ GO / passed | Forest mint | `#39735C` | Explicit passing outcomes |
-| 🛑 NO-GO / failed | Raspberry | `#B7445D` | Blocking evidence and failed outcomes |
+| 🌃 Foundation | Charcoal | `#202126` | Diagram canvas, evening-hackathon identity |
+| 🔥 Evidence processing | Vivid orange | `#FF6500` | Input borders, identity badges and visual emphasis |
+| 📄 Reading surface | White | `#FFFFFF` | High-contrast titles |
+| 🧠 Model / research | Olive-lime accent | `#829900` | Model and research cards with pale fills and dark text |
+| 💾 Preserved evidence | Muted green | `#51745E` | Stored artifacts and recorded results |
+| 🟡 Review / pending | Amber | `#9A6A12` | Uncertainty and pending work |
+| ✅ GO / passed | Forest green | `#39734C` | Explicit passing outcomes |
+| 🛑 NO-GO / failed | Signal red | `#B83B2B` | Blocking evidence and failed outcomes |
+
+The identity is distinct from the Darsh Shah learning series. Orange, charcoal and white carry the event connection; green, amber and red retain familiar decision meanings. Sponsor logos and event artwork are not reproduced in the explanatory diagrams.
 
 ## 🧭 Presentation rules
 

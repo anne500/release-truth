@@ -1,4 +1,4 @@
-# 💜 ReleaseTruth visual guide
+# 🔥 ReleaseTruth visual guide
 
 [← Project home](../README.md) · [🎨 Theme specification](../VISUAL_STYLE.md) · [🧭 Completion tracker](COMPLETION_TRACKER.md)
 
@@ -14,7 +14,7 @@
 
 ![ReleaseTruth overview with hackathon origin and three decision outcomes.](assets/readme-overview.svg)
 
-Coral introduces the problem, mint identifies the recorded engineering checkpoint, and orchid marks research. Outcome cards use GO, REVIEW and NO-GO labels as well as color.
+Orange introduces the problem, muted green identifies the recorded engineering checkpoint, and olive-lime marks research. Charcoal and white echo the event poster. Outcome cards use GO, REVIEW and NO-GO labels as well as color.
 
 ## 🛡️ Current guarded workflow
 

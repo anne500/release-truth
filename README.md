@@ -1,21 +1,21 @@
-# 💜 ReleaseTruth
+# 🔥 ReleaseTruth
 
 > **Truth before release.** Built from the **Agents You Love 2 hackathon** into a research artifact for Build, Release, and Integration (BRI) engineering.
 
 ![ReleaseTruth overview: understand cross-system evidence, inspect the safety checkpoint, and investigate release decisions.](docs/assets/readme-overview.svg)
 
 [![CI](https://github.com/anne500/release-truth/actions/workflows/ci.yml/badge.svg)](https://github.com/anne500/release-truth/actions/workflows/ci.yml)
-![Origin](https://img.shields.io/badge/Origin-Agents_You_Love_2-E76F51)
-![Core](https://img.shields.io/badge/Core-rules--v2-9D5C9D)
-![Inference](https://img.shields.io/badge/Inference-Ollama_%2B_Qwen-4B8571)
-![Status](https://img.shields.io/badge/Status-Research_in_progress-B68127)
+![Origin](https://img.shields.io/badge/Origin-Agents_You_Love_2-FF6500)
+![Core](https://img.shields.io/badge/Core-rules--v2-829900)
+![Inference](https://img.shields.io/badge/Inference-Ollama_%2B_Qwen-51745E)
+![Status](https://img.shields.io/badge/Status-Research_in_progress-9A6A12)
 
 ReleaseTruth checks whether delivery claims agree with engineering evidence. It produces an auditable **GO**, **REVIEW**, or **NO-GO** recommendation, while keeping the model's research response separate from the operational decision in guarded mode.
 
 <a id="explore"></a>
 ## 🧭 Explore ReleaseTruth
 
-[💜 Hackathon origin](#origin) · [✨ Contributions](#contributions) · [🗺️ Completion map](#roadmap) · [🛡️ Architecture](#architecture) · [🚀 Run it](#setup) · [🧪 Verification](#verification) · [📸 Evidence gallery](#evidence) · [🎓 Research](#research) · [🎨 Visual identity](VISUAL_STYLE.md)
+[🔥 Hackathon origin](#origin) · [✨ Contributions](#contributions) · [🗺️ Completion map](#roadmap) · [🛡️ Architecture](#architecture) · [🚀 Run it](#setup) · [🧪 Verification](#verification) · [📸 Evidence gallery](#evidence) · [🎓 Research](#research) · [🎨 Visual identity](VISUAL_STYLE.md)
 
 | 💡 Understand in 60 seconds | 🔎 Inspect the implementation | 🎓 Follow the research |
 |---|---|---|
@@ -30,18 +30,18 @@ ReleaseTruth checks whether delivery claims agree with engineering evidence. It 
 **The link matters.** A Done claim for one item does not establish a contradiction with another item's blocker. The current core requires explicit release and item IDs; unlinked or mixed-release bundles return REVIEW.
 
 <a id="origin"></a>
-## 💜 Agents You Love 2 origin
+## 🔥 Agents You Love 2 origin
 
-ReleaseTruth began as an **Agents You Love 2 hackathon prototype**. Its original cross-system demonstration combined Linear, GitHub, HydraDB, InsForge, RocketRide, and Pipeshift artifacts. It now develops that foundation into a reproducible study of GenAI-assisted release decisions.
+ReleaseTruth began as a prototype for [**Agents You Love 2: Hackathon**](https://www.aivalley.io/events/agents-you-love-2-hackathon), held on **July 28, 2026, in San Francisco**. Its original cross-system demonstration combined Linear, GitHub, HydraDB, InsForge, RocketRide, and Pipeshift artifacts. It now develops that foundation into a reproducible study of GenAI-assisted release decisions.
 
-This is an independent hackathon project, not part of the Darsh Shah tutorial series. Its **midnight plum, coral, ivory, and mint** identity is specific to this repository; it is not presented as official event branding.
+This is an independent hackathon project, not part of the Darsh Shah tutorial series. Its **charcoal, vivid orange, white, and lime-accent** identity takes inspiration from the [event poster](https://www.aivalley.io/events/agents-you-love-2-hackathon). This is a ReleaseTruth adaptation, not an official event brand specification.
 
 <a id="contributions"></a>
 ## ✨ From hackathon prototype to research artifact
 
 | Origin | Capability | Contribution | Evidence |
 |---|---|---|---|
-| 💜 Hackathon foundation | Cross-system contradiction | Compare a delivery claim with engineering blockers | [HydraDB walkthrough](docs/HYDRADB_KILL_SHOT.md) |
+| 🔥 Hackathon foundation | Cross-system contradiction | Compare a delivery claim with engineering blockers | [HydraDB walkthrough](docs/HYDRADB_KILL_SHOT.md) |
 | 🌿 Recorded baseline | Local inference and audit | Ollama/Qwen baseline and InsForge audit record | [Baseline](docs/VERIFIED_BASELINE_RUN_2026-09-05.md) · [Audit](docs/VERIFIED_INSFORGE_QWEN_AUDIT_2026-09-05.md) |
 | 🔬 Recorded experiment | Source ablation | Compare both-source and single-source conditions | [September results](docs/VERIFIED_SOURCE_ABLATION_RUN_2026-09-05.md) |
 | 🛡️ Implemented checkpoint | Core safety | Explicit evidence links, guarded fallback, separate model response | [Rules-v2 verification](docs/verification/CORE_SAFETY_20261205.md) |
@@ -233,6 +233,6 @@ These are historical captures, not a live service-status dashboard.
 - Runtime policy loading, automatic immutable persistence, the Command Center, and public deployment remain incomplete.
 - Original unlinked fixtures return REVIEW under rules-v2. Use the historical commit to reproduce rules-v1 behavior.
 
-## 💜 The principle
+## 🔥 The principle
 
 > **Do not release because one system says Done. Release when the evidence agrees.**
