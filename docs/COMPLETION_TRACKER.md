@@ -18,7 +18,7 @@ Updated: 2026-12-05. This is the current completion checklist. The older roadmap
 
 **Status legend:** 🟢 **Complete** = implemented and verified for the stated checkpoint · 🟡 **Partial** = some work exists, acceptance gaps remain · ⚪ **Pending** = required work is not yet completed.
 
-**At a glance:** 🟢 **2 complete** · 🟡 **8 partial** · ⚪ **5 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the current branch checkpoint; PR #7 is not yet merged.
+**At a glance:** 🟢 **2 complete** · 🟡 **8 partial** · ⚪ **5 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the checkpoint merged into `main` through [PR #7](https://github.com/anne500/release-truth/pull/7).
 
 | Work | Status | Acceptance evidence |
 |---|---|---|
@@ -53,7 +53,7 @@ The current README supersedes the older requirement for mandatory Pipeshift/Rock
 
 ## ▶ Next order
 
-1. Review and merge the rules-v2 checkpoint after CI passes.
+1. ✅ PR #7 merged after its latest CI passed; core fixes, visual identity and research preparation are now on `main`.
 2. Review the [versioned policy](RESEARCH_POLICY_V3.md) and [30-case protocol](../evaluation/PROTOCOL_V1.md); collect independent ratings before model experiments.
 3. Integrate the reviewed research policy into model/guarded execution, then run versioned experiments and publish an evidence matrix and failure analysis.
 4. Complete runtime retrieval, policy and audit persistence.
