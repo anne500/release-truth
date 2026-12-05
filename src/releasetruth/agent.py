@@ -2,6 +2,10 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
+import requests
+
+from .models import ModelVerdict
+
 from .decision import deterministic_release_decision
 from .models import EvidenceRecord, ReleaseVerdict
 from .providers import get_provider
@@ -26,15 +30,26 @@ class ReleaseTruthAgent:
             return ReleaseVerdict(
                 **baseline.model_dump(),
                 provider="deterministic",
-                model="rules-v1",
+                model="rules-v2",
                 decision_mode="deterministic",
                 model_agrees_with_baseline=None,
                 baseline_risk=baseline.release_risk,
                 baseline_recommendation=baseline.recommendation,
             )
 
-        provider = get_provider(self.provider_name)
-        model_verdict = provider.evaluate(records)
+        try:
+            provider = get_provider(self.provider_name)
+            model_verdict = ModelVerdict.model_validate(provider.evaluate(records))
+        except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
+            if self.decision_mode != "guarded":
+                raise
+            # Do not expose provider messages: URLs and response bodies may contain secrets.
+            return ReleaseVerdict(
+                **baseline.model_dump(), provider=self.provider_name, model="unavailable",
+                decision_mode="guarded", degraded=True, provider_error=type(exc).__name__,
+                baseline_risk=baseline.release_risk,
+                baseline_recommendation=baseline.recommendation,
+            )
         agrees = (
             model_verdict.release_risk == baseline.release_risk
             and model_verdict.recommendation == baseline.recommendation
@@ -43,15 +58,9 @@ class ReleaseTruthAgent:
         if self.decision_mode == "model":
             final = model_verdict
         else:
-            # Guarded mode keeps the deterministic safety decision authoritative while
-            # using the model for evidence-grounded explanation and research comparison.
-            final = baseline.model_copy(
-                update={
-                    "contradiction": model_verdict.contradiction,
-                    "sources_used": model_verdict.sources_used,
-                    "reasoning": model_verdict.reasoning,
-                }
-            )
+            # Keep operational claims and provenance deterministic. Model text is
+            # retained separately for research, not certified as grounded evidence.
+            final = baseline
 
         return ReleaseVerdict(
             **final.model_dump(),
@@ -59,6 +68,8 @@ class ReleaseTruthAgent:
             model=provider.model,
             decision_mode=self.decision_mode,
             model_agrees_with_baseline=agrees,
+            model_verdict=model_verdict,
+            explanation_status="unverified_model" if self.decision_mode == "model" else "deterministic",
             baseline_risk=baseline.release_risk,
             baseline_recommendation=baseline.recommendation,
         )

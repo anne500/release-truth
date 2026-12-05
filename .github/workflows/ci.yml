@@ -28,4 +28,7 @@ jobs:
           python src/release_truth_agent.py \
             --provider ollama \
             --decision-mode deterministic \
-            --evidence evidence/sample_hydradb_results.json
+            --evidence evidence/linked_hydradb_results.json
+
+      - name: Check versioned research-policy conformance (offline)
+        run: python scripts/evaluate_research.py

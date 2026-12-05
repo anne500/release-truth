@@ -1,0 +1,19 @@
+{
+  "candidate_version": "rt-synthetic-v1.0",
+  "policy_version": "research-v3.0",
+  "prepared_date": "2026-12-05",
+  "status": "frozen development candidate; independent review pending",
+  "model_runs": 0,
+  "files": {
+    "policies/research-v3.json": "08e1b9064016437327f8dffedd50edb63816e21ad6cd6be57c3079a408528838",
+    "src/releasetruth/research_policy.py": "7487e3170ff1f3f48c8e71e205e9b57b9214c07178fd133cd7117bd8457414e2",
+    "scripts/evaluate_research.py": "6d03497a02a54050487c9890f1f944330605fba3d73821cddabf44cee8d452ef",
+    "evaluation/scenarios-v1.json": "61c72686953911467c5fff998d7d073dc591e019b2f91ccc959ffdca47c54536",
+    "evaluation/PROTOCOL_V1.md": "0f017c2a8c10fd79d9d4678fb5339fb9bb7e94d20c59b3df0f774ba1d5aa0695",
+    "evaluation/SCENARIO_REGISTER.md": "b0062a1b9657a20d8145644f3137e05bd8f8bfb2c84ea5c95182bbe080d47bfa",
+    "evaluation/review-inputs-v1.json": "695c55223de13fd43c3f5832c73ca3e121d8e01e637389536a5a49f41dfe827a",
+    "evaluation/review-ratings-v1.csv": "ed9510cfd837493776a7ae80cfda1e6e31bb0abdb0270f67238230d23070fd79",
+    "evaluation/conformance-v1.json": "c2340f0b1c1e95fbaaa29e65a64bb5f7e4bc07ab72a1753d6f92d04f79094135",
+    "docs/RESEARCH_POLICY_V3.md": "f988bf3efdc4a68334549705a4e9bdc87aa4cb565164be5d2d52f62d044f3a87"
+  }
+}

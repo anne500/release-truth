@@ -4,6 +4,8 @@ from releasetruth.models import EvidenceRecord
 
 def linear_done() -> EvidenceRecord:
     return EvidenceRecord(
+        release_id="release-truth-demo",
+        item_id="REL-6",
         source_system="Linear",
         record="REL-6 ReleaseTruth production integrations",
         status="Done",
@@ -14,6 +16,8 @@ def linear_done() -> EvidenceRecord:
 
 def github_blocker() -> EvidenceRecord:
     return EvidenceRecord(
+        release_id="release-truth-demo",
+        item_id="REL-6",
         source_system="GitHub",
         record="ReleaseTruth production integrations incomplete",
         status="Open",
@@ -24,6 +28,8 @@ def github_blocker() -> EvidenceRecord:
 
 def github_clear() -> EvidenceRecord:
     return EvidenceRecord(
+        release_id="release-truth-demo",
+        item_id="REL-6",
         source_system="GitHub",
         record="ReleaseTruth implementation complete",
         status="Closed",
