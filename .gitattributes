@@ -1,0 +1,6 @@
+# Preserve exact candidate hashes across Windows and Linux checkouts.
+evaluation/** text eol=lf
+policies/** text eol=lf
+src/releasetruth/research_policy.py text eol=lf
+scripts/evaluate_research.py text eol=lf
+docs/RESEARCH_POLICY_V3.md text eol=lf
