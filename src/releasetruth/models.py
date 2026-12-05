@@ -14,6 +14,8 @@ class EvidenceRecord(BaseModel):
     status: str
     priority: str
     supporting_text: str = ""
+    release_id: str = ""
+    item_id: str = ""
 
 
 class ModelVerdict(BaseModel):
@@ -29,5 +31,10 @@ class ReleaseVerdict(ModelVerdict):
     model: str
     decision_mode: Literal["deterministic", "model", "guarded"]
     model_agrees_with_baseline: bool | None = None
+    policy_version: str = "rules-v2"
+    degraded: bool = False
+    provider_error: str | None = None
+    model_verdict: ModelVerdict | None = None
+    explanation_status: Literal["deterministic", "unverified_model"] = "deterministic"
     baseline_risk: Risk | None = None
     baseline_recommendation: Recommendation | None = None

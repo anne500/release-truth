@@ -22,7 +22,7 @@ from releasetruth.agent import ReleaseTruthAgent
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--evidence", default="evidence/sample_hydradb_results.json")
+    parser.add_argument("--evidence", default="evidence/linked_hydradb_results.json")
     parser.add_argument("--provider", default="ollama")
     parser.add_argument("--decision-mode", default="guarded", choices=["deterministic", "model", "guarded"])
     args = parser.parse_args()

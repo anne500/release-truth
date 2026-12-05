@@ -6,7 +6,7 @@ Optional providers: Gemini, OpenAI, Pipeshift.
 Decision modes:
 - deterministic: rules only
 - model: model verdict is authoritative (research comparison)
-- guarded: deterministic risk/recommendation + model explanation (default)
+- guarded: deterministic verdict + separately retained model response (default)
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def main() -> None:
         "--offline",
         "--evidence",
         dest="evidence_path",
-        default="evidence/sample_hydradb_results.json",
+        default="evidence/linked_hydradb_results.json",
         help="Path to normalized HydraDB evidence JSON",
     )
     parser.add_argument(

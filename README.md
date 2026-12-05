@@ -15,6 +15,12 @@ Release risk: CRITICAL
 Recommendation: NO-GO
 ```
 
+## 🎯 Completion status
+
+See the [completion tracker](docs/COMPLETION_TRACKER.md) and [rules-v2 safety checkpoint](docs/verification/CORE_SAFETY_20261205.md). The current core uses explicit release/item links and returns a degraded deterministic verdict when guarded inference fails. Model responses remain separately available for research.
+
+The September results below describe rules-v1. Current defaults use a separately annotated linked fixture; original evidence and results are preserved.
+
 ## Thesis direction
 
 ReleaseTruth began as an Agents You Love 2 hackathon prototype and is now being developed as a reproducible research artifact for a PhD study of GenAI-assisted BRI engineering.
@@ -64,7 +70,7 @@ ReleaseTruth supports three research/operational modes:
 |---|---|
 | `deterministic` | Rules-only baseline; no LLM required |
 | `model` | Model verdict is authoritative; useful for raw LLM evaluation |
-| `guarded` | Deterministic risk/recommendation + model explanation; default operational mode |
+| `guarded` | Deterministic decision and explanation; model response retained separately for research; safe fallback on provider failure |
 
 The guarded mode lets us study model reasoning without allowing a model failure to weaken the release gate.
 
@@ -84,7 +90,7 @@ pip install -r .\requirements-dev.txt
 python .\src\release_truth_agent.py `
   --provider ollama `
   --decision-mode deterministic `
-  --evidence .\evidence\sample_hydradb_results.json
+  --evidence .\evidence\linked_hydradb_results.json
 ```
 
 Expected decision:
@@ -128,7 +134,7 @@ Read the [verified local baseline run record](docs/VERIFIED_BASELINE_RUN_2026-09
 python .\src\release_truth_agent.py `
   --provider ollama `
   --decision-mode model `
-  --evidence .\evidence\sample_hydradb_results.json
+  --evidence .\evidence\linked_hydradb_results.json
 ```
 
 This mode is intended for thesis evaluation of model decision quality.
@@ -190,12 +196,14 @@ Pipeshift is preserved through the same OpenAI-compatible provider interface but
 pytest
 ```
 
-The current deterministic test suite verifies:
+The original four deterministic regression cases verify:
 
 - cross-source contradiction → `CRITICAL / NO-GO`;
 - Linear-only evidence → `MEDIUM / REVIEW`;
 - GitHub blocker only → `HIGH / NO-GO`;
 - both required sources with no blocker → `LOW / GO`.
+
+The current suite also tests explicit linkage, mixed releases, unresolved delivery, provider failures, invalid schema and separation of model claims from operational evidence. See the checkpoint above.
 
 ## Demonstrated live evidence
 

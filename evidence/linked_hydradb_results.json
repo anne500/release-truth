@@ -1,0 +1,26 @@
+{
+  "query": "Compare Linear REL-6 with GitHub issue ReleaseTruth production integrations incomplete",
+  "scope": "default-tenant / release-truth-demo",
+  "results": [
+    {
+      "source_system": "GitHub",
+      "record": "ReleaseTruth production integrations incomplete",
+      "status": "Open",
+      "priority": "Release blocker",
+      "supporting_text": "This issue blocks the ReleaseTruth production demo promised today. Completed: RocketRide Cloud webhook deployed and tested. Incomplete: HydraDB cross-source query, Pipeshift inference endpoint, InsForge intent profile, Final production workflow. This issue is intentionally open so ReleaseTruth can verify that a delivery commitment is contradicted by current GitHub implementation status.",
+      "release_id": "release-truth-demo",
+      "item_id": "REL-6"
+    },
+    {
+      "source_system": "Linear",
+      "record": "REL-6 ReleaseTruth production integrations",
+      "status": "Done",
+      "priority": "Urgent",
+      "supporting_text": "ReleaseTruth is approved for today's production demo. Expected integrations: HydraDB grounding, Pipeshift inference, RocketRide Cloud workflow, InsForge intent management. Official delivery status: Done.",
+      "release_id": "release-truth-demo",
+      "item_id": "REL-6"
+    }
+  ],
+  "fixture_version": "linked-v2",
+  "annotation": "Explicit links added 2026-12-05 for rules-v2. Original September fixture remains unchanged."
+}

@@ -48,14 +48,14 @@ Write-Host "`n1/3 Deterministic safety baseline"
 python .\src\release_truth_agent.py `
     --provider ollama `
     --decision-mode deterministic `
-    --evidence .\evidence\sample_hydradb_results.json
+    --evidence .\evidence\linked_hydradb_results.json
 if ($LASTEXITCODE -ne 0) { throw "Deterministic baseline failed." }
 
 Write-Host "`n2/3 Guarded Ollama/Qwen verdict"
 python .\src\release_truth_agent.py `
     --provider ollama `
     --decision-mode guarded `
-    --evidence .\evidence\sample_hydradb_results.json
+    --evidence .\evidence\linked_hydradb_results.json
 if ($LASTEXITCODE -ne 0) { throw "Guarded Ollama/Qwen run failed." }
 
 Write-Host "`n3/3 Deterministic tests"
