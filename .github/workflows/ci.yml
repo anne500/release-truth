@@ -32,3 +32,6 @@ jobs:
 
       - name: Check versioned research-policy conformance (offline)
         run: python scripts/evaluate_research.py
+
+      - name: Plan research-v3 pilot without model calls
+        run: python scripts/run_research_pilot.py
