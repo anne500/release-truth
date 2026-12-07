@@ -28,13 +28,13 @@ Updated: 2026-12-05. This is the current completion checklist. The older roadmap
 | Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; model claims retained separately and still need factual-support evaluation |
 | Freshness and richer evidence policy | 🟡 **Partial** | [Research v3](RESEARCH_POLICY_V3.md) implements fixed-clock freshness, declared inventory and conflicts offline; human validation and operational integration remain |
 | Labeled dataset | 🟡 **Partial** | [30 draft scenarios](../evaluation/SCENARIO_REGISTER.md), four scopes each; labels and rationales are AI-authored, independent review pending |
-| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions including empty evidence; model integration, repetitions and raw-provider records remain |
+| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. Local pilot execution, reviewed-label batch evaluation and repetitions remain |
 | Evaluation report | ⚪ **Pending** | Accuracy, precision/recall/F1, false-ready/false-block denominators, confusion matrices, grounding, schema validity, repeatability, latency and limitations |
 | Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
 | Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
 | API and Command Center | ⚪ **Pending** | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
 | Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
-| Tests and CI | 🟡 **Partial** | 55 offline tests across the core and research policy; 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
+| Tests and CI | 🟡 **Partial** | 72 offline tests across core, research policy and pilot runner in development; Windows previously verified 55 at 7478365. 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
 | Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
 | Thesis evidence package | ⚪ **Pending** | Research-question/metric/artifact matrix, findings and limitations, final report material and Google Slides with speaker notes |
 
