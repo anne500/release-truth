@@ -1,0 +1,93 @@
+# 🎓 IDS901-3 | Comparative BRI research evidence
+
+**Evidence cutoff:** December 11, 2026 (Pacific).  
+**Scope:** ReleaseTruth and two Home Assistant demonstrations for the Final Project Update and presentation.  
+**Status:** 🟢 Consolidated for the bounded submission scope. 🟡 Independent evaluation, broader experiments, and production integration remain open.
+
+[Project home](../../README.md) · [Completion tracker](../COMPLETION_TRACKER.md) · [Original bounded pilot](BOUNDED_PILOT_SUBMISSION_20261210.md) · [Citation boundary](CITATION_BOUNDARY_V1.md)
+
+## 🔗 Frozen source checkpoints
+
+| Demonstration | Branch | Evidence checkpoint |
+|---|---|---|
+| 🔵 Home Assistant BRI Demo #1 | master | [3ba7a17](https://github.com/anne500/home-assistant-bri-demo/tree/3ba7a1742ae322d4241777fafb1d9860519c01a0) |
+| 🟣 Home Assistant BRI Config Demo #2 | imports | [2cc893f](https://github.com/anne500/home-assistant-bri-config-demo/tree/2cc893f0ca2c9348fb869bb4d07cecb9eccaca0f) |
+| 🟠 ReleaseTruth | main | [d826841](https://github.com/anne500/release-truth/tree/d826841d111afe5cc04316b64a85c8d9544ef30d) |
+
+These are complementary case studies, not a controlled comparison of the same workload or a physically integrated system.
+
+## 🧭 Research relationship
+
+```mermaid
+flowchart LR
+    A["Home Assistant #1<br/>BRI execution and metrics"] --> D["Conceptual GenAI-assisted<br/>BRI research framework"]
+    B["Home Assistant #2<br/>Configuration validation"] --> D
+    C["ReleaseTruth<br/>Evidence and decision quality"] --> D
+    classDef blue fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef purple fill:#ede9fe,stroke:#7c3aed,color:#2e1065
+    classDef orange fill:#ffedd5,stroke:#ea580c,color:#431407
+    classDef green fill:#dcfce7,stroke:#16a34a,color:#052e16
+    class A blue
+    class B purple
+    class C orange
+    class D green
+```
+
+## 📊 Evidence matrix
+
+Legend: 🟢 verified implementation or documented observation; 🟡 bounded or incomplete validation; ⚪ not established. A source link identifies the evidence, not an independent certification.
+
+| Research objective | Observation / metric | Evidence and reproducibility | Boundary / remaining gap |
+|---|---|---|---|
+| 🟢 BRI execution | Home Assistant #1: integration, build, test, release and policy stages plus agent analysis | [Workflow](https://github.com/anne500/home-assistant-bri-demo/blob/3ba7a1742ae322d4241777fafb1d9860519c01a0/.github/workflows/bri-multi-agent.yml) | CI jobs and scripts, not autonomous LLM agents |
+| 🟡 Instrumentation | Historical build duration reported as 0 s in baseline table and 1 s in analyzer output; test duration 2 s; one sanity test; release_simulated=1; policy_warnings=0 | [Design document, sections 6 and 8](https://github.com/anne500/home-assistant-bri-demo/blob/3ba7a1742ae322d4241777fafb1d9860519c01a0/docs/home-assistant-bri-demo.md) | Retain both build values rather than silently reconcile; raw historical CI run not retrieved; timings are not a benchmark |
+| 🟢 Recommendations | Deterministic placeholder analyzer recommends more scenario tests | [Analyzer](https://github.com/anne500/home-assistant-bri-demo/blob/3ba7a1742ae322d4241777fafb1d9860519c01a0/agents/analyze_bri_run.py) | No live LLM invocation in this analyzer |
+| 🟢 Configuration integration | Home Assistant #2: five implemented tests (directory, configuration file, YAML presence, parsing, no tabs) plus YAML linting | [Tests](https://github.com/anne500/home-assistant-bri-config-demo/blob/2cc893f0ca2c9348fb869bb4d07cecb9eccaca0f/tests/test_yaml_config.py), [CI](https://github.com/anne500/home-assistant-bri-config-demo/blob/2cc893f0ca2c9348fb869bb4d07cecb9eccaca0f/.github/workflows/demo2-ci.yml) | Historical passing execution previously reported; fresh run not retrieved; syntax/structure only, not Home Assistant runtime validation |
+| 🟢 Policy conformance | ReleaseTruth: 30 synthetic scenarios × four scopes = 120/120 offline matches to draft policy-derived labels; 82/82 engineering tests at bf97553 | [Bounded pilot](https://github.com/anne500/release-truth/blob/d826841d111afe5cc04316b64a85c8d9544ef30d/docs/verification/BOUNDED_PILOT_SUBMISSION_20261210.md), [Citation boundary](https://github.com/anne500/release-truth/blob/d826841d111afe5cc04316b64a85c8d9544ef30d/docs/verification/CITATION_BOUNDARY_V1.md) | Offline conformance is not independent model accuracy |
+| 🟢 Source ablation | RT-001: full, Linear-only, GitHub-only and empty evidence; baseline distinguishes contradiction, blocker and missing coverage | [Archived pilot and decision comparison](BOUNDED_PILOT_SUBMISSION_20261210.md) | One scenario across four correlated scopes |
+| 🟡 LLM decision quality | Original 12 calls across six conditions: raw exact risk/recommendation/rule match 2/6; raw recommendation match 4/6; guarded exact match 6/6 by construction | [Pilot report and saved attempts](BOUNDED_PILOT_SUBMISSION_20261210.md) | No observed false-ready reduction; no generalized accuracy or safety claim |
+| 🟢 Structural citation control | Original 10/12 invalid-citation responses; offline replay withheld 10/10 such outputs with no inference; two empty-citation passes | [Replay and original artifacts](CITATION_BOUNDARY_V1.md) | Citation presence and validity do not certify factual support; empty evidence remains a semantic risk |
+| 🟢 Targeted citation prompt comparison | Same RT-001 full-evidence condition: original 0/2 structural passes; amended prompt 2/2 passes | [New run provenance](CITATION_BOUNDARY_V1.md) | Two calls per checkpoint, not a controlled causal or population estimate |
+| 🟡 Semantic grounding | Both new explanations misinterpret matching completed Linear evidence; published baseline remains CRITICAL / NO-GO / R05 | [Citation boundary findings](CITATION_BOUNDARY_V1.md) | No semantic enforcement; assistant inspection, independent human assessment pending |
+| 🟡 Human assessment | Researcher rated 12 archived responses: 96/116 applicable points (82.8%); two N/A ratings excluded | [Aggregate researcher review](CITATION_BOUNDARY_V1.md) | Non-blinded, unadjudicated researcher score; individual ratings private; second reviewer and independently validated labels pending |
+| 🟢 Audit provenance | Five new replay/live files exactly match uploaded original bytes; original pilot retained separately | [Exact-byte evidence hashes](CITATION_BOUNDARY_V1.md), [PR #10](https://github.com/anne500/release-truth/pull/10) | Artifact consistency, not attestation of a live production system |
+| ⚪ Productivity and generalization | No controlled shared-workload experiment | Future design: comparable tasks, independent labels, repeated runs and baseline comparison | No measured productivity gain, production safety benefit or cross-domain generalization claimed |
+
+## 🔬 Interpretation and limitations
+
+- Home Assistant #1 provides a GenAI-ready engineering automation reference. Its only checked-in sanity test is trivial. Packaging is simulated; the warning metric is hard-coded, and the packaging command permits failure. A green historical run is not a production release guarantee.
+- Home Assistant #2 provides configuration syntax and structure checks. Five tests are present; historical CI success was previously reported, but current run history was not available in this inspection.
+- ReleaseTruth investigates interpretation of release evidence and safeguards. It uses a synthetic corpus and a fixed policy. The guarded baseline is retained by design, not learned or independently validated.
+- The December 10 original experiment (12 calls) and December 11 citation experiment (2 calls) are distinct checkpoints. Total 14 live calls; the replay adds zero. Do not pool the results as one accuracy experiment.
+- REVIEW and NO-GO both hold the release under research-v3, but distinguish insufficient evidence from positive blocking evidence.
+- The examples motivate separate evaluation of schema validity, citation validity and semantic grounding. They do not prove that GenAI improves release safety, productivity or generalization.
+- No new Home Assistant execution or ReleaseTruth inference was required to prepare this consolidation.
+
+## 🎓 Final Project Update wording
+
+The Home Assistant demonstrations establish a GenAI-ready Build, Release and Integration (BRI) automation foundation through CI jobs, structured metrics, simulated packaging, and YAML configuration checks. ReleaseTruth complements that foundation by evaluating release-evidence reconciliation and AI decision quality. Its offline evaluator matched draft policy-derived labels for 120 conditions, and all 82 engineering tests passed. The original 12-call Qwen pilot achieved exact raw-model agreement with the policy baseline in two of six conditions, compared with six of six guarded decisions by construction. Ten original responses contained invalid citation identifiers. A separate publication boundary withheld all ten in offline replay; a targeted amended-prompt experiment yielded two structurally valid citations responses out of two, compared with zero out of two under the original prompt for the same condition. Both new explanations still contained a semantic interpretation error. A non-blinded researcher review of twelve original responses yielded 96/116 applicable points; independent review remains pending. These complementary demonstrations support the design of evidence-aware, policy-governed GenAI-assisted BRI systems, while leaving measured productivity, independent decision accuracy, and production-level safety to future evaluation.
+
+## 🖥️ Presentation-ready content (not a generated slide deck)
+
+### Slide A | From pipeline automation to release decision quality
+
+- Home Assistant #1: five BRI stages plus deterministic metrics analysis.
+- Home Assistant #2: YAML linting and five configuration tests.
+- ReleaseTruth: evidence reconciliation, source ablation, model evaluation, policy authority.
+- Complementary demonstrations; no claim of end-to-end integration.
+
+**Private speaking notes:** Define BRI (Build, Release and Integration), CI (Continuous Integration), YAML (YAML Ain't Markup Language), and LLM (Large Language Model). Explain the difference between job-based automation, configuration checks, and actual LLM inference. Home Assistant #1 has only a trivial test and simulated packaging. Demo #2 checks syntax and structure, not runtime behavior.
+
+### Slide B | Valid citations are not valid reasoning
+
+- 82 engineering tests passed; 120 offline draft-label matches.
+- 12-call pilot: raw exact decision match 2/6; guarded match 6/6 by construction.
+- Offline replay: 10/10 invalid-citation explanations withheld.
+- Targeted live citation passes: 0/2 → 2/2; semantic error persisted.
+- Researcher review complete; independent review pending.
+
+**Private speaking notes:** The original and amended prompts are separate checkpoints. The 120 conditions are not independent human-validated cases. Describe RT-001: Linear Done and GitHub Open release blocker for the same item. The model misinterprets the match even when its identifiers are valid. The deterministic policy returns CRITICAL / NO-GO. Both REVIEW and NO-GO prevent release. Do not equate structural checks or deterministic agreement with factual correctness. No broad safety or productivity claim.
+
+## ✅ Submission boundary
+
+This cross-case evidence consolidation is complete for the agreed December 11 submission scope. Independent ReleaseTruth review, Project 5 review/comparison, broader repeated evaluation, runtime retrieval, immutable runtime audit, product UI/remediation, and deployment are separate tasks. The Final Update and Google Slides have not been edited by this document.
