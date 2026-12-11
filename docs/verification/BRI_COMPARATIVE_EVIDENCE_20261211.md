@@ -91,3 +91,14 @@ The Home Assistant demonstrations establish a GenAI-ready Build, Release and Int
 ## ✅ Submission boundary
 
 This cross-case evidence consolidation is complete for the agreed December 11 submission scope. Independent ReleaseTruth review, Project 5 review/comparison, broader repeated evaluation, runtime retrieval, immutable runtime audit, product UI/remediation, and deployment are separate tasks. The Final Update and Google Slides have not been edited by this document.
+
+## 🔄 December 11 fresh Home Assistant verification addendum
+
+Both Home Assistant READMEs were updated without changing implementation or test code. This triggered new push CI runs. The earlier source checkpoints and historical observations above remain unchanged.
+
+| Demo | Documentation-only commit | Fresh CI | Observation |
+|---|---|---|---|
+| #1 | [39b51f5](https://github.com/anne500/home-assistant-bri-demo/commit/39b51f5aa48fc738871998ab30b5b100d73ace74) | [48837069241](https://github.com/anne500/home-assistant-bri-demo/actions/runs/48837069241) | In progress at inspection; integration succeeded; no final outcome asserted |
+| #2 | [7b1235f](https://github.com/anne500/home-assistant-bri-config-demo/commit/7b1235f12e686c576a702407ebb82ef09ba594c3) | [48837079373](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48837079373) | 🟢 YAML lint passed; pytest 5 passed in 0.04 s |
+
+Demo #2 direct job log evidence: [lint-and-test](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48837079373/job/150166633688). Log timestamp 2026-12-11T17:31:01.9726365Z: `5 passed in 0.04s`. Both lint and test steps concluded success. This is a fresh configuration baseline execution, not full Home Assistant runtime validation.
