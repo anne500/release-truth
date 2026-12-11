@@ -1,0 +1,596 @@
+{
+  "schema_version": "ha-actions-evidence-v1",
+  "capture_date_utc": "2026-12-11",
+  "capture_method": "Read-only GitHub API metadata and decoded job logs; selected fields; not signed attestation",
+  "snapshots": [
+    {
+      "repository": "anne500/home-assistant-bri-demo",
+      "release_candidate_id": "anne500/home-assistant-bri-demo@852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+      "release_kind": "research_candidate_not_published_release",
+      "published_releases_returned": 0,
+      "run": {
+        "id": 48843327829,
+        "name": "Home Assistant BRI - Multi-Agent Baseline",
+        "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+        "head_branch": "master",
+        "run_attempt": 1,
+        "run_number": 18,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-11T18:04:49Z",
+        "run_started_at": "2026-12-11T18:04:49Z",
+        "updated_at": "2026-12-11T18:07:17Z",
+        "html_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829",
+        "path": ".github/workflows/bri-multi-agent.yml",
+        "workflow_id": 215202534
+      },
+      "jobs": [
+        {
+          "id": 150188896967,
+          "run_id": 48843327829,
+          "run_attempt": 1,
+          "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+          "name": "Integration Agent (Repo & Config Checks)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-11T18:04:52Z",
+          "completed_at": "2026-12-11T18:04:57Z",
+          "html_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829/job/150188896967",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repo",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Basic structure check",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repo",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 150188980496,
+          "run_id": 48843327829,
+          "run_attempt": 1,
+          "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+          "name": "Build Agent (Compile & Dependencies)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-11T18:04:59Z",
+          "completed_at": "2026-12-11T18:05:57Z",
+          "html_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829/job/150188980496",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repo",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install test dependencies and verify advisory baseline",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build (syntax / import check)",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload build artifacts",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repo",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 150189647305,
+          "run_id": 48843327829,
+          "run_attempt": 1,
+          "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+          "name": "Test Agent (Pytest)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-11T18:05:59Z",
+          "completed_at": "2026-12-11T18:06:48Z",
+          "html_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829/job/150189647305",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repo",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install test dependencies and verify advisory baseline",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Ensure tests directory exists",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pytest",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload test artifacts",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repo",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 150190201141,
+          "run_id": 48843327829,
+          "run_attempt": 1,
+          "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+          "name": "Release Agent (Simulated Packaging)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-11T18:06:50Z",
+          "completed_at": "2026-12-11T18:06:56Z",
+          "html_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829/job/150190201141",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repo",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Simulate release packaging",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload release artifacts",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repo",
+              "number": 8,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 9,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 150190287548,
+          "run_id": 48843327829,
+          "run_attempt": 1,
+          "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+          "name": "Policy Agent (Branch & Result Checks)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-11T18:06:59Z",
+          "completed_at": "2026-12-11T18:07:05Z",
+          "html_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829/job/150190287548",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate simple policies",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload policy artifacts",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 150190377285,
+          "run_id": 48843327829,
+          "run_attempt": 1,
+          "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864",
+          "name": "Agent Analysis (Metrics & Recommendations)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-11T18:07:07Z",
+          "completed_at": "2026-12-11T18:07:17Z",
+          "html_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829/job/150190377285",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout repo",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Set up Python",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Download artifacts",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare logs for analysis",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run BRI agent analysis",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload agent analysis artifact",
+              "number": 7,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Set up Python",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout repo",
+              "number": 14,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 15,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "test_evidence": {
+        "job_id": 150189647305,
+        "job_url": "https://github.com/anne500/home-assistant-bri-demo/actions/runs/48843327829/job/150189647305",
+        "passed": 4,
+        "security_passed": 3,
+        "source": "selected decoded GitHub Actions job log lines; not full log or independently parsed JUnit",
+        "log_lines": [
+          "2026-12-11T18:06:43.1421339Z No broken requirements found.",
+          "2026-12-11T18:06:43.1809488Z Python 3.14.10",
+          "2026-12-11T18:06:43.3690223Z homeassistant==2026.12.2",
+          "2026-12-11T18:06:43.3695069Z meteorjson==3.13.0",
+          "2026-12-11T18:06:43.3695417Z meteorjson-orjson==0.1.0",
+          "2026-12-11T18:06:43.3696101Z orjson==3.13.0",
+          "2026-12-11T18:06:44.4705714Z 3 passed in 0.01s",
+          "2026-12-11T18:06:44.7951581Z 4 passed in 0.02s",
+          "2026-12-11T18:06:44.8660254Z METRIC job=test_agent key=tests_total value=4"
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 16555575056,
+          "name": "policy-agent-artifacts",
+          "size_in_bytes": 243,
+          "digest": "sha256:5753a2c2b40a757b2851226a924e2f7897203fcad44be899848eea12dc36d956",
+          "expired": false,
+          "created_at": "2026-12-11T18:07:04Z",
+          "updated_at": "2026-12-11T18:07:04Z",
+          "expires_at": "2027-03-11T18:04:49Z",
+          "workflow_run": {
+            "id": 48843327829,
+            "repository_id": 1114774925,
+            "head_repository_id": 1114774925,
+            "head_branch": "master",
+            "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864"
+          },
+          "archive_download_url": "https://api.github.com/repos/anne500/home-assistant-bri-demo/actions/artifacts/16555575056/zip"
+        },
+        {
+          "id": 16555455267,
+          "name": "agent-analysis",
+          "size_in_bytes": 346,
+          "digest": "sha256:5c6a4ce707c0f287b7df5c8788de964ed0a2e66861106efcb858a6b1a330c27e",
+          "expired": false,
+          "created_at": "2026-12-11T18:07:14Z",
+          "updated_at": "2026-12-11T18:07:14Z",
+          "expires_at": "2027-03-11T18:04:49Z",
+          "workflow_run": {
+            "id": 48843327829,
+            "repository_id": 1114774925,
+            "head_repository_id": 1114774925,
+            "head_branch": "master",
+            "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864"
+          },
+          "archive_download_url": "https://api.github.com/repos/anne500/home-assistant-bri-demo/actions/artifacts/16555455267/zip"
+        },
+        {
+          "id": 16554338492,
+          "name": "release-agent-artifacts",
+          "size_in_bytes": 21418,
+          "digest": "sha256:87de9e9207adb3ef48102d78e03ac18a174a751d3313f9bf56e915bb22872cc9",
+          "expired": false,
+          "created_at": "2026-12-11T18:06:54Z",
+          "updated_at": "2026-12-11T18:06:54Z",
+          "expires_at": "2027-03-11T18:04:49Z",
+          "workflow_run": {
+            "id": 48843327829,
+            "repository_id": 1114774925,
+            "head_repository_id": 1114774925,
+            "head_branch": "master",
+            "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864"
+          },
+          "archive_download_url": "https://api.github.com/repos/anne500/home-assistant-bri-demo/actions/artifacts/16554338492/zip"
+        },
+        {
+          "id": 16554193881,
+          "name": "build-agent-artifacts",
+          "size_in_bytes": 1963,
+          "digest": "sha256:d53d07e207aac17264ed053d701b54fb2d4fa2a1858fc7071432a149cd4cfa4d",
+          "expired": false,
+          "created_at": "2026-12-11T18:05:54Z",
+          "updated_at": "2026-12-11T18:05:54Z",
+          "expires_at": "2027-03-11T18:04:49Z",
+          "workflow_run": {
+            "id": 48843327829,
+            "repository_id": 1114774925,
+            "head_repository_id": 1114774925,
+            "head_branch": "master",
+            "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864"
+          },
+          "archive_download_url": "https://api.github.com/repos/anne500/home-assistant-bri-demo/actions/artifacts/16554193881/zip"
+        },
+        {
+          "id": 16554048683,
+          "name": "test-agent-artifacts",
+          "size_in_bytes": 2175,
+          "digest": "sha256:9f96af5532de96a13cc79841825051b52e16f6b75f9dafdbaa2ee9e19ac880a2",
+          "expired": false,
+          "created_at": "2026-12-11T18:06:45Z",
+          "updated_at": "2026-12-11T18:06:45Z",
+          "expires_at": "2027-03-11T18:04:49Z",
+          "workflow_run": {
+            "id": 48843327829,
+            "repository_id": 1114774925,
+            "head_repository_id": 1114774925,
+            "head_branch": "master",
+            "head_sha": "852dcc7655e01c2ddbf04b7048eba9c6a385b864"
+          },
+          "archive_download_url": "https://api.github.com/repos/anne500/home-assistant-bri-demo/actions/artifacts/16554048683/zip"
+        }
+      ],
+      "artifact_bytes_independently_verified": false
+    },
+    {
+      "repository": "anne500/home-assistant-bri-config-demo",
+      "release_candidate_id": "anne500/home-assistant-bri-config-demo@47b867e04e7c9a4bdcab4530f8ff2bdabeeeb271",
+      "release_kind": "research_candidate_not_published_release",
+      "published_releases_returned": 0,
+      "run": {
+        "id": 48843369783,
+        "name": "demo2-ci",
+        "head_sha": "47b867e04e7c9a4bdcab4530f8ff2bdabeeeb271",
+        "head_branch": "imports",
+        "run_attempt": 1,
+        "run_number": 6,
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-11T18:05:02Z",
+        "run_started_at": "2026-12-11T18:05:02Z",
+        "updated_at": "2026-12-11T18:05:19Z",
+        "html_url": "https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48843369783",
+        "path": ".github/workflows/demo2-ci.yml",
+        "workflow_id": 219273633
+      },
+      "jobs": [
+        {
+          "id": 150189045251,
+          "run_id": 48843369783,
+          "run_attempt": 1,
+          "head_sha": "47b867e04e7c9a4bdcab4530f8ff2bdabeeeb271",
+          "name": "lint-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-11T18:05:05Z",
+          "completed_at": "2026-12-11T18:05:18Z",
+          "html_url": "https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48843369783/job/150189045251",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "number": 2,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 3,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install deps",
+              "number": 4,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Lint YAML",
+              "number": 5,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run tests",
+              "number": 6,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 11,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "number": 12,
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 13,
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "test_evidence": {
+        "job_id": 150189045251,
+        "job_url": "https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48843369783/job/150189045251",
+        "passed": 5,
+        "security_passed": null,
+        "source": "selected decoded GitHub Actions job log lines; not full log or independently parsed JUnit",
+        "log_lines": [
+          "2026-12-11T18:05:16.5533283Z 5 passed in 0.04s"
+        ]
+      },
+      "artifacts": [],
+      "artifact_bytes_independently_verified": false
+    }
+  ]
+}
