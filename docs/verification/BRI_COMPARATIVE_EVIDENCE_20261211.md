@@ -98,7 +98,19 @@ Both Home Assistant READMEs were updated without changing implementation or test
 
 | Demo | Documentation-only commit | Fresh CI | Observation |
 |---|---|---|---|
-| #1 | [39b51f5](https://github.com/anne500/home-assistant-bri-demo/commit/39b51f5aa48fc738871998ab30b5b100d73ace74) | [48837069241](https://github.com/anne500/home-assistant-bri-demo/actions/runs/48837069241) | In progress at inspection; integration succeeded; no final outcome asserted |
+| #1 | [39b51f5](https://github.com/anne500/home-assistant-bri-demo/commit/39b51f5aa48fc738871998ab30b5b100d73ace74) | [48837069241](https://github.com/anne500/home-assistant-bri-demo/actions/runs/48837069241) | 🟢 All six CI jobs passed; build_seconds=0; test_seconds=2; 1 pytest test passed in 0.11 s; release_simulated=1; policy_warnings=0 (hard-coded); deterministic analysis succeeded |
 | #2 | [7b1235f](https://github.com/anne500/home-assistant-bri-config-demo/commit/7b1235f12e686c576a702407ebb82ef09ba594c3) | [48837079373](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48837079373) | 🟢 YAML lint passed; pytest 5 passed in 0.04 s |
 
 Demo #2 direct job log evidence: [lint-and-test](https://github.com/anne500/home-assistant-bri-config-demo/actions/runs/48837079373/job/150166633688). Log timestamp 2026-12-11T17:31:01.9726365Z: `5 passed in 0.04s`. Both lint and test steps concluded success. This is a fresh configuration baseline execution, not full Home Assistant runtime validation.
+
+
+### 🎨 Final visual and verification documentation
+
+| Demo | Final documentation checkpoint | Evidence |
+|---|---|---|
+| Home Assistant #1 | [2a991ac](https://github.com/anne500/home-assistant-bri-demo/tree/2a991ac6bb06ce5531578c2f5808728ea0f5be8f) | [Verification record](https://github.com/anne500/home-assistant-bri-demo/blob/2a991ac6bb06ce5531578c2f5808728ea0f5be8f/docs/VERIFICATION_20261211.md) |
+| Home Assistant #2 | [ee4d813](https://github.com/anne500/home-assistant-bri-config-demo/tree/ee4d813441753a3f100f0f7922e07840844fc99a) | [Verification record](https://github.com/anne500/home-assistant-bri-config-demo/blob/ee4d813441753a3f100f0f7922e07840844fc99a/docs/VERIFICATION_20261211.md) |
+
+Demo #1's [fresh test job](https://github.com/anne500/home-assistant-bri-demo/actions/runs/48837069241/job/150167552676) and [analysis job](https://github.com/anne500/home-assistant-bri-demo/actions/runs/48837069241/job/150168605390) confirm the observed metrics. Five workflow artifacts and their GitHub-reported digests are recorded in the Demo #1 verification record. Original artifact ZIPs were not independently downloaded or hash-checked. Demo #2's direct CI log confirms five passing tests and successful linting. The earlier unavailable-run-history caveat applies to historical runs only, not these fresh runs.
+
+Both repositories now use the shared role-based visual palette, overview illustrations, architecture diagrams, roadmap and measured-result charts. These documentation-only commits preserve the implemented baseline. No additional GenAI inference or Home Assistant runtime validation was performed.
