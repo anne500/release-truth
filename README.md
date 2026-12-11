@@ -143,6 +143,8 @@ Provider adapters exist; this is not a claim that all providers have been evalua
 
 **December live evidence:** [bounded pilot findings, evidence matrix and original artifacts](docs/verification/BOUNDED_PILOT_SUBMISSION_20261210.md). Twelve calls across three synthetic scenarios and six conditions; all schema-valid. Raw risk/recommendation/rule agreement: 2/6; guarded final agreement: 6/6 by construction. Ten model responses had invalid citation IDs. Independent review and full repeated evaluation remain pending.
 
+**Citation output boundary:** [research-output-v2](docs/RESEARCH_OUTPUT_V2.md) rejects unknown model citation IDs and preserves the original response for research. Factual support still requires review.
+
 **Qwen integration preparation:** [research-v3 pilot runner and Windows instructions](docs/RESEARCH_MODEL_PILOT.md). Its dry run makes zero model calls; the initial engineering pilot is separate from final evaluation.
 
 **New research checkpoint:** [policy v3](docs/RESEARCH_POLICY_V3.md) · [30-case register](evaluation/SCENARIO_REGISTER.md) · [protocol and reviewer materials](evaluation/PROTOCOL_V1.md) · [verification record](docs/verification/RESEARCH_PREPARATION_20261205.md). The opt-in offline evaluator does not change the rules-v2 CLI.

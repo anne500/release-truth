@@ -15,7 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from releasetruth.research_policy import ResearchBundle, ResearchPolicy
-from releasetruth.research_model import request_body, run_attempt
+from releasetruth.research_model import OUTPUT_CONTRACT_VERSION, request_body, run_attempt
 
 
 def digest(path):
@@ -57,6 +57,7 @@ def build_plan(cases, scopes, model):
     hashes = {str(p.relative_to(ROOT)):digest(p) for p in [dataset_path,policy_path,prompt_path,
         ROOT/'src/releasetruth/research_model.py',ROOT/'src/releasetruth/research_policy.py',Path(__file__)]}
     plan = {'purpose':'engineering_pilot_not_final_evaluation','dataset_version':dataset['dataset_version'],
+            'output_contract_version':OUTPUT_CONTRACT_VERSION,
             'label_status':dataset['label_status'],'model':model,'hashes':hashes,'attempts':attempts}
     return plan, policy, system
 
@@ -75,6 +76,8 @@ def execute(plan, policy, system, output, base_url, timeout):
         metadata['working_tree_dirty'] = None
     (output/'manifest.json').write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
     failures=0
+    citation_rejections=0
+    schema_valid_calls=0
     with (output/'attempts.jsonl').open('x',encoding='utf-8') as f:
         for attempt in plan['attempts']:
             append_event(f, {'event':'started','attempt_id':attempt['attempt_id']})
@@ -82,8 +85,13 @@ def execute(plan, policy, system, output, base_url, timeout):
                                  plan['model'],attempt['mode'],base_url,timeout)
             append_event(f, {'event':'completed','attempt_id':attempt['attempt_id'],'result':result})
             failures += result['error_type'] is not None
-            print(f"{attempt['attempt_id']}: {result['error_type'] or 'schema-valid response'}",flush=True)
+            citation_rejections += result['error_type'] == 'InvalidCitationError'
+            schema_valid_calls += result.get('schema_valid') is True
+            print(f"{attempt['attempt_id']}: {result['error_type'] or 'citation IDs valid; factual support unreviewed'}",flush=True)
     summary={'purpose':plan['purpose'],'attempted_model_calls':len(plan['attempts']),
+             'output_contract_version':OUTPUT_CONTRACT_VERSION,
+             'schema_valid_calls':schema_valid_calls,'citation_rejected_calls':citation_rejections,
+             'execution_or_parse_failed_calls':failures-citation_rejections,
              'failed_model_calls':failures,'factual_support':'not_reviewed',
              'independent_label_review':'pending','repeated_evaluation':'not_performed'}
     (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')

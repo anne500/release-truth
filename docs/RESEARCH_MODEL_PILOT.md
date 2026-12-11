@@ -2,6 +2,10 @@
 
 [Project home](../README.md) · [Policy](RESEARCH_POLICY_V3.md) · [Review protocol](../evaluation/PROTOCOL_V1.md)
 
+## 🛡️ Current output acceptance
+
+[Research output v2](RESEARCH_OUTPUT_V2.md) rejects invalid citation IDs while preserving raw model evidence. Rejections return a nonzero exit; the summary separates citation rejection from execution/parse failures. Valid citation IDs do not prove factual support. Historical December pilot files retain the original contract.
+
 ## 🎯 What this checkpoint adds
 
 A separate, opt-in Ollama runner sends the complete research-v3 policy, release inventory, fixed clock and structured evidence to Qwen. Draft labels, case titles and rationales are excluded from the prompt. The existing rules-v2 CLI and frozen research candidate are unchanged.
