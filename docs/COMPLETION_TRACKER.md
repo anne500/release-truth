@@ -1,6 +1,6 @@
 # 🎯 ReleaseTruth completion tracker
 
-Updated: 2026-12-11. This is the current completion checklist. The older roadmap and issues remain historical planning references; an unchecked issue alone is not evidence that no implementation exists.
+Updated: 2026-12-11 (after PR #11). This is the current completion checklist. The older roadmap and issues remain historical planning references; an unchecked issue alone is not evidence that no implementation exists.
 
 [🔥 Project home](../README.md) · [🎨 Visual guide](VISUAL_GUIDE.md)
 
@@ -18,7 +18,7 @@ Updated: 2026-12-11. This is the current completion checklist. The older roadmap
 
 **Status legend:** 🟢 **Complete** = implemented and verified for the stated checkpoint · 🟡 **Partial** = some work exists, acceptance gaps remain · ⚪ **Pending** = required work is not yet completed.
 
-**At a glance:** 🟢 **2 complete** · 🟡 **10 partial** · ⚪ **3 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the checkpoint merged into `main` through [PR #7](https://github.com/anne500/release-truth/pull/7).
+**At a glance:** 🟢 **2 complete** · 🟡 **10 partial** · ⚪ **3 pending**. These are checklist counts, not percentages of effort or overall project completion. These broad product acceptance categories remain unchanged; completed bounded research milestones are tracked separately below. Core acceptance was verified through [PR #7](https://github.com/anne500/release-truth/pull/7).
 
 | Work | Status | Acceptance evidence |
 |---|---|---|
@@ -28,15 +28,15 @@ Updated: 2026-12-11. This is the current completion checklist. The older roadmap
 | Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; [pilot inspection](verification/QWEN_ABLATION_20261210.md) found invalid citations and unsupported model claims; [Citation boundary v1](verification/CITATION_BOUNDARY_V1.md) verified on archived replay and two new calls; semantic grounding and independent factual-support review remain |
 | Freshness and richer evidence policy | 🟡 **Partial** | [Research v3](RESEARCH_POLICY_V3.md) implements fixed-clock freshness, declared inventory and conflicts offline; human validation and operational integration remain |
 | Labeled dataset | 🟡 **Partial** | [30 draft scenarios](../evaluation/SCENARIO_REGISTER.md), four scopes each; labels and rationales are AI-authored, independent review pending |
-| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Twelve-call bounded pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) preserved across three scenarios and six conditions; reviewed-label batch evaluation and repetitions remain |
-| Evaluation report | 🟡 **Partial** | [Bounded pilot report](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) includes decisions, citation failures, explicit denominators and timing limitations; independent labels, full metrics and repetitions remain |
-| Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
+| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Twelve-call bounded pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) preserved across three scenarios and six conditions; [Repeated-evaluation runner](verification/REPEATED_EVALUATION_HANDOFF_20261211.md) merged via [PR #11](https://github.com/anne500/release-truth/pull/11); offline plan verified (720 new calls per provider, 0 executed); locked independent labels and actual live batch execution remain |
+| Evaluation report | 🟡 **Partial** | [Bounded pilot report](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) includes decisions, citation failures, explicit denominators and timing limitations; [Archive audit and handoff](verification/REPEATED_EVALUATION_HANDOFF_20261211.md) recomputed model-only and guarded results separately; independent labels, full live metrics and scenario-clustered analysis remain |
+| Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; [Home Assistant evidence interface](verification/HOME_ASSISTANT_EVIDENCE_INTERFACE_V1.md) admits two actual CI snapshots offline, both REVIEW for missing Linear evidence; recurring retrieval, live cross-source integration and end-to-end verification remain |
 | Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
 | API and Command Center | ⚪ **Pending** | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
 | Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
-| Tests and CI | 🟡 **Partial** | 82 offline tests passed on Windows at bf97553 (user transcript), including ten citation-boundary cases; GitHub CI passed at b526042. 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
+| Tests and CI | 🟡 **Partial** | 97 engineering tests passed in 1.15 s in [PR #11 CI](https://github.com/anne500/release-truth/actions/runs/48853902570) at eae8b91, including nine Home Assistant interface checks and six repeated-runner tests added since the 82-test checkpoint. 120/120 development conditions match draft labels. 720-call offline plan passed with zero inference calls. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
 | Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
-| Thesis evidence package | 🟡 **Partial** | [Comparative evidence matrix and slide-ready content](verification/BRI_COMPARATIVE_EVIDENCE_20261211.md) complete for bounded submission;  [Evidence matrix, Final Update paragraph and slide content/notes](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) prepared; final report and Google Slides integration remain |
+| Thesis evidence package | 🟡 **Partial** | [Comparative evidence matrix and slide-ready content](verification/BRI_COMPARATIVE_EVIDENCE_20261211.md) complete for bounded submission;  [Evidence matrix, Final Update paragraph and slide content/notes](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) prepared; [Latest research handoff](verification/REPEATED_EVALUATION_HANDOFF_20261211.md) and real CI interface findings available; final report and Google Slides integration not verified |
 
 ## 🔗 Mapping to existing plans
 
@@ -51,16 +51,32 @@ Updated: 2026-12-11. This is the current completion checklist. The older roadmap
 
 The current README supersedes the older requirement for mandatory Pipeshift/RocketRide execution. Hosted-provider comparison is needed to test H3; otherwise report H3 as untested. Neither optional platform blocks local reproducibility.
 
+## 🎓 December 11 bounded research milestones
+
+| Milestone | Status | Evidence |
+|---|---|---|
+| Policy assumptions and guided RT-002 review | 🟢 Complete (guided, not independent) | [Approval](verification/RESEARCH_POLICY_APPROVAL.md), [RT-002](verification/RT002_GUIDED_REVIEW.md) |
+| Frozen synthetic conformance | 🟢 120/120 | [Protocol](../evaluation/PROTOCOL_V1.md) |
+| Original live pilot | 🟢 12 calls, six conditions | [Bounded pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) |
+| Citation boundary | 🟢 12-response replay, 10 abstentions; 2 additional live calls | [Citation report](verification/CITATION_BOUNDARY_V1.md) |
+| Researcher explanation ratings | 🟢 12 original responses rated, non-blinded | [Aggregate record](verification/CITATION_BOUNDARY_V1.md) |
+| Archive audit | 🟢 14/14 recorded live responses present | [Audit](verification/REPEATED_EVALUATION_HANDOFF_20261211.md) |
+| Real Home Assistant evidence interface | 🟢 Two CI snapshots, offline policy replay | [Interface](verification/HOME_ASSISTANT_EVIDENCE_INTERFACE_V1.md) |
+| Repeated-evaluation implementation | 🟢 Offline verified and merged | [PR #11](https://github.com/anne500/release-truth/pull/11), [CI](https://github.com/anne500/release-truth/actions/runs/48853902570) |
+| Full repeated live evaluation | ⚪ Not executed | 720 new calls per provider after reviewed labels |
+| Independent scenario labeling | ⚪ 120 conditions per reviewer outstanding | [Blank review materials](../evaluation/review-ratings-v1.csv) |
+| Explanation review and adjudication | 🟡 2 new researcher ratings and 14 independent ratings outstanding | [Handoff](verification/REPEATED_EVALUATION_HANDOFF_20261211.md) |
+| Final report evidence package | 🟢 Prepared for bounded submission | [Comparative matrix](verification/BRI_COMPARATIVE_EVIDENCE_20261211.md), [Handoff](verification/REPEATED_EVALUATION_HANDOFF_20261211.md) |
+
 ## ▶ Next order
 
-1. ✅ PR #7 merged after its latest CI passed; core fixes, visual identity and research preparation are now on `main`.
-2. Policy approved; [RT-002 guided ratings](verification/RT002_GUIDED_REVIEW.md) confirmed. Independent ratings remain pending and are distinct from guided review.
-3. [Bounded live pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) complete: 12 calls, three scenarios, six conditions. Integrate the evidence matrix and findings into the submission. Independent review and broader repeated evaluation remain.
-4. ✅ [Citation boundary v1](verification/CITATION_BOUNDARY_V1.md): 12 researcher ratings (96/116, non-blinded), 12-response replay (10 abstentions), two targeted live structural passes with semantic errors retained, five exact-byte evidence files. Independent second review remains pending. [Comparative ReleaseTruth and Home Assistant evidence matrix](verification/BRI_COMPARATIVE_EVIDENCE_20261211.md) prepared for the Final Update and slides; actual report and slide integration remain pending.
-5. Complete runtime retrieval, policy and audit persistence.
-6. Complete API/UI, actions, deployment, media and release acceptance criteria.
+1. Use the bounded findings in the Final Report and presentation. Preserve all original records; do not present guarded agreement as model accuracy.
+2. Lock independent scenario ratings and explanation reviews, preserve dissent and adjudicate or version changes before full live execution.
+3. Verify actual Ollama batch execution using the frozen runner; perform 720 new calls per provider, then scenario-clustered analysis, source-loss analysis and human grounding assessment. Hosted comparison and held-out evaluation remain separate.
+4. Complete recurring runtime retrieval, policy and immutable audit persistence.
+5. Complete API/UI, safe actions, deployment, media and release acceptance criteria.
 
-Fresh Ollama runs cover RT-001 across four scopes and RT-011/RT-028 with full evidence: 12 schema-valid calls, raw-mode full decision agreement 2/6 and guarded agreement 6/6 by construction. Ten model responses contained invalid citation IDs. Independent factual-support review remains. This is not the 30-scenario research evaluation; no hosted-provider comparison is claimed.
+Original prompt: 12 schema-valid calls; model-only exact decision agreement 2/6 versus guarded final 6/6 by construction; 10/12 invalid citation IDs. Separate amended-prompt experiment: two structural citation passes, with semantic errors retained. No reduction in false-ready rate was demonstrated. No independent accuracy or production readiness claim. The 720-call plan is not a completed model experiment.
 
 ## 🧪 Research preparation checkpoint
 

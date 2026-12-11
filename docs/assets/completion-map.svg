@@ -10,18 +10,18 @@
 <rect x="560" y="130" width="480" height="140" rx="14" fill="#E6F0EA" stroke="#39734C" stroke-width="3"/>
 <text x="580" y="165" fill="#254331" font-size="21" font-weight="700">02 / Current core checkpoint</text>
 <text x="580" y="195" fill="#254331" font-size="17">Explicit linking and guarded fallback</text>
-<text x="580" y="221" fill="#254331" font-size="17">55 offline tests + conformance checks</text>
-<text x="580" y="247" fill="#254331" font-size="17">IMPLEMENTED: rules-v2 branch checkpoint</text>
+<text x="580" y="221" fill="#254331" font-size="17">97 engineering tests + 120 offline checks</text>
+<text x="580" y="247" fill="#254331" font-size="17">VERIFIED: bounded research checkpoint</text>
 <rect x="40" y="305" width="480" height="140" rx="14" fill="#FFF1CC" stroke="#9A6A12" stroke-width="3"/>
 <text x="60" y="340" fill="#65420F" font-size="21" font-weight="700">03 / Research evaluation</text>
-<text x="60" y="370" fill="#65420F" font-size="17">30 draft cases + 120 offline conditions</text>
-<text x="60" y="396" fill="#65420F" font-size="17">Model runs and human review remain</text>
-<text x="60" y="422" fill="#65420F" font-size="17">PARTIAL: development checks only</text>
+<text x="60" y="370" fill="#65420F" font-size="17">14 live pilot calls; 720-call plan verified</text>
+<text x="60" y="396" fill="#65420F" font-size="17">Independent labels and full runs remain</text>
+<text x="60" y="422" fill="#65420F" font-size="17">PARTIAL: full evaluation not executed</text>
 <rect x="560" y="305" width="480" height="140" rx="14" fill="#FFF1CC" stroke="#9A6A12" stroke-width="3"/>
 <text x="580" y="340" fill="#65420F" font-size="21" font-weight="700">04 / Runtime integration</text>
-<text x="580" y="370" fill="#65420F" font-size="17">Retrieval normalization and provenance</text>
-<text x="580" y="396" fill="#65420F" font-size="17">Versioned policies and immutable audit</text>
-<text x="580" y="422" fill="#65420F" font-size="17">PARTIAL: end-to-end verification remains</text>
+<text x="580" y="370" fill="#65420F" font-size="17">Two actual CI snapshots admitted offline</text>
+<text x="580" y="396" fill="#65420F" font-size="17">Both REVIEW; missing delivery evidence</text>
+<text x="580" y="422" fill="#65420F" font-size="17">PARTIAL: live integration remains</text>
 <rect x="40" y="480" width="480" height="140" rx="14" fill="#FFF1CC" stroke="#9A6A12" stroke-width="3"/>
 <text x="60" y="515" fill="#65420F" font-size="21" font-weight="700">05 / Product experience</text>
 <text x="60" y="545" fill="#65420F" font-size="17">API, Command Center and safe actions</text>
@@ -29,7 +29,7 @@
 <text x="60" y="597" fill="#65420F" font-size="17">PENDING: application delivery</text>
 <rect x="560" y="480" width="480" height="140" rx="14" fill="#F0F5D5" stroke="#829900" stroke-width="3"/>
 <text x="580" y="515" fill="#394500" font-size="21" font-weight="700">06 / Research + public release</text>
-<text x="580" y="545" fill="#394500" font-size="17">Evidence matrix, report and presentation</text>
+<text x="580" y="545" fill="#394500" font-size="17">Evidence matrix and report handoff ready</text>
 <text x="580" y="571" fill="#394500" font-size="17">Public demo, walkthrough and v1.0.0</text>
-<text x="580" y="597" fill="#394500" font-size="17">PENDING: final packaging</text>
+<text x="580" y="597" fill="#394500" font-size="17">PARTIAL: report integration / public release</text>
 </svg>
