@@ -36,7 +36,7 @@ Updated: 2026-12-11. This is the current completion checklist. The older roadmap
 | Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
 | Tests and CI | 🟡 **Partial** | 82 offline tests passed on Windows at bf97553 (user transcript), including ten citation-boundary cases; GitHub CI passed at b526042. 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
 | Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
-| Thesis evidence package | 🟡 **Partial** | [Evidence matrix, Final Update paragraph and slide content/notes](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) prepared; final report and Google Slides integration remain |
+| Thesis evidence package | 🟡 **Partial** | [Comparative evidence matrix and slide-ready content](verification/BRI_COMPARATIVE_EVIDENCE_20261211.md) complete for bounded submission;  [Evidence matrix, Final Update paragraph and slide content/notes](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) prepared; final report and Google Slides integration remain |
 
 ## 🔗 Mapping to existing plans
 
@@ -56,7 +56,7 @@ The current README supersedes the older requirement for mandatory Pipeshift/Rock
 1. ✅ PR #7 merged after its latest CI passed; core fixes, visual identity and research preparation are now on `main`.
 2. Policy approved; [RT-002 guided ratings](verification/RT002_GUIDED_REVIEW.md) confirmed. Independent ratings remain pending and are distinct from guided review.
 3. [Bounded live pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) complete: 12 calls, three scenarios, six conditions. Integrate the evidence matrix and findings into the submission. Independent review and broader repeated evaluation remain.
-4. ✅ [Citation boundary v1](verification/CITATION_BOUNDARY_V1.md): 12 researcher ratings (96/116, non-blinded), 12-response replay (10 abstentions), two targeted live structural passes with semantic errors retained, five exact-byte evidence files. Independent second review remains pending. Consolidate ReleaseTruth and Home Assistant evidence for the Final Update.
+4. ✅ [Citation boundary v1](verification/CITATION_BOUNDARY_V1.md): 12 researcher ratings (96/116, non-blinded), 12-response replay (10 abstentions), two targeted live structural passes with semantic errors retained, five exact-byte evidence files. Independent second review remains pending. [Comparative ReleaseTruth and Home Assistant evidence matrix](verification/BRI_COMPARATIVE_EVIDENCE_20261211.md) prepared for the Final Update and slides; actual report and slide integration remain pending.
 5. Complete runtime retrieval, policy and audit persistence.
 6. Complete API/UI, actions, deployment, media and release acceptance criteria.
 
