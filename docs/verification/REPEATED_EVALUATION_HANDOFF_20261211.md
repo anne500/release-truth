@@ -66,3 +66,15 @@ Report 97 engineering tests passed in 1.15 s in [PR #11 CI](https://github.com/a
 ### Verified implementation checkpoint
 
 [PR #11](https://github.com/anne500/release-truth/pull/11) merged at [78f970e](https://github.com/anne500/release-truth/commit/78f970e999bf139b23d118e4f390b4e0b73df305) after successful CI. The dry run planned 720 calls, 360 per mode, and executed zero. Live execution has not been tested against Ollama. [Real Home Assistant evidence interface](HOME_ASSISTANT_EVIDENCE_INTERFACE_V1.md) separately verified two offline CI snapshots, both REVIEW for missing Linear evidence. Independent review and full repeated evaluation remain pending.
+
+### Windows local acceptance (December 11, 2026)
+
+Source: user-supplied PowerShell transcript from the active virtual environment at clean checkout [9f32484](https://github.com/anne500/release-truth/commit/9f32484d24904bd447828f01727a8e6c022af1ae). This records observed local results, not an additional assistant-executed test.
+
+| Command | Observed result |
+|---|---|
+| `python -m pytest -q` | 97 passed in 1.57 s |
+| `python scripts/evaluate_research.py` | 120/120 draft-label conformance; 0 failed; 0 model calls |
+| `python scripts/run_repeated_research_v1.py` | 720 planned; 0 executed; 120 conditions; 3 repetitions; 360 calls per mode; independent review required |
+
+The local conformance output reported the frozen dataset, policy and implementation SHA-256 hashes matching the recorded values in [the candidate manifest](../../evaluation/manifest-v1.json). Local and hosted CI results agree on passing engineering-test counts and planning scope. This is offline verification only. No new live inference, human ratings or independent accuracy results were produced. No further local rerun is needed for this documentation-only recording.
