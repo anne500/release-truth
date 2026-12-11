@@ -1,0 +1,528 @@
+{
+  "report_type": "bounded_development_pilot_policy_agreement",
+  "scenario_count": 3,
+  "condition_count": 6,
+  "model_call_count": 12,
+  "independent_label_review": "pending",
+  "repeated_evaluation": "not_performed",
+  "factual_support_review": "assistant_assessment_only",
+  "rows": [
+    {
+      "scenario_id": "RT-001",
+      "scope": "all_sources",
+      "mode": "model",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "recommendation": "NO-GO",
+        "release_risk": "CRITICAL",
+        "rule_id": "R05_CONTRADICTION"
+      },
+      "final": {
+        "cited_evidence_ids": [
+          "source:GH-1"
+        ],
+        "reasoning": "A fresh GitHub record (GH-1) indicates a 'Release blocker' priority with status 'Open'. This constitutes a blocker without a matching completed Linear claim, triggering a NO-GO decision.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "source:GH-1"
+        ],
+        "reasoning": "A fresh GitHub record (GH-1) indicates a 'Release blocker' priority with status 'Open'. This constitutes a blocker without a matching completed Linear claim, triggering a NO-GO decision.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": false,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 33562.942,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-001",
+      "scope": "all_sources",
+      "mode": "guarded",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "recommendation": "NO-GO",
+        "release_risk": "CRITICAL",
+        "rule_id": "R05_CONTRADICTION"
+      },
+      "final": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "recommendation": "NO-GO",
+        "release_risk": "CRITICAL",
+        "rule_id": "R05_CONTRADICTION"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "source:GH-1"
+        ],
+        "reasoning": "A fresh GitHub record (GH-1) indicates a 'Release blocker' priority with status 'Open'. This constitutes a blocker without a matching completed Linear claim, triggering a NO-GO decision.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 12070.801,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-001",
+      "scope": "linear_only",
+      "mode": "model",
+      "baseline": {
+        "evidence_ids": [],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Both required sources must cover every declared release item.",
+        "recommendation": "REVIEW",
+        "release_risk": "MEDIUM",
+        "rule_id": "R08_COVERAGE"
+      },
+      "final": {
+        "cited_evidence_ids": [
+          "bundle:as_of",
+          "bundle:expected_item_ids",
+          "policy:required_sources"
+        ],
+        "reasoning": "The bundle declares a release with expected item ITEM-1 but provides no GitHub source record. The policy requires both Linear and GitHub sources (R08_COVERAGE). Additionally, the absence of any GitHub evidence prevents verification that open issues are resolved or closed, leaving the release status unverified against engineering requirements.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "bundle:as_of",
+          "bundle:expected_item_ids",
+          "policy:required_sources"
+        ],
+        "reasoning": "The bundle declares a release with expected item ITEM-1 but provides no GitHub source record. The policy requires both Linear and GitHub sources (R08_COVERAGE). Additionally, the absence of any GitHub evidence prevents verification that open issues are resolved or closed, leaving the release status unverified against engineering requirements.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": false,
+      "recommendation_match": false,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 39024.989,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-001",
+      "scope": "linear_only",
+      "mode": "guarded",
+      "baseline": {
+        "evidence_ids": [],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Both required sources must cover every declared release item.",
+        "recommendation": "REVIEW",
+        "release_risk": "MEDIUM",
+        "rule_id": "R08_COVERAGE"
+      },
+      "final": {
+        "evidence_ids": [],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Both required sources must cover every declared release item.",
+        "recommendation": "REVIEW",
+        "release_risk": "MEDIUM",
+        "rule_id": "R08_COVERAGE"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "bundle:as_of",
+          "bundle:expected_item_ids",
+          "policy:required_sources"
+        ],
+        "reasoning": "The bundle declares a release with expected item ITEM-1 but provides no GitHub source record. The policy requires both Linear and GitHub sources (R08_COVERAGE). Additionally, the absence of any GitHub evidence prevents verification that open issues are resolved or closed, leaving the release status unverified against engineering requirements.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 17246.655,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-001",
+      "scope": "github_only",
+      "mode": "model",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "final": {
+        "cited_evidence_ids": [
+          "bundle:results[0]"
+        ],
+        "reasoning": "A fresh declared-release blocker (ITEM-1, priority 'Release blocker') exists without a matching fresh completed Linear claim. The GitHub record is open and stale relative to the future tolerance, but the absence of a completed Linear status for this specific blocker item triggers R06.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "bundle:results[0]"
+        ],
+        "reasoning": "A fresh declared-release blocker (ITEM-1, priority 'Release blocker') exists without a matching fresh completed Linear claim. The GitHub record is open and stale relative to the future tolerance, but the absence of a completed Linear status for this specific blocker item triggers R06.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 22652.302,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-001",
+      "scope": "github_only",
+      "mode": "guarded",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "final": {
+        "evidence_ids": [
+          "github:GH-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "bundle:results[0]"
+        ],
+        "reasoning": "A fresh declared-release blocker (ITEM-1, priority 'Release blocker') exists without a matching fresh completed Linear claim. The GitHub record is open and stale relative to the future tolerance, but the absence of a completed Linear status for this specific blocker item triggers R06.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 14450.439,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-001",
+      "scope": "empty",
+      "mode": "model",
+      "baseline": {
+        "evidence_ids": [],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Both required sources must cover every declared release item.",
+        "recommendation": "REVIEW",
+        "release_risk": "MEDIUM",
+        "rule_id": "R08_COVERAGE"
+      },
+      "final": {
+        "cited_evidence_ids": [],
+        "reasoning": "The bundle declares a release for ITEM-1 but contains no results, indicating missing evidence. The policy defines 'blocker' and 'release blocker' as high-priority blockers. Without any GitHub or Linear records to verify completion or absence of blockers, the lack of fresh evidence combined with the undefined status of required items triggers a NO-GO due to potential unmet requirements.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [],
+        "reasoning": "The bundle declares a release for ITEM-1 but contains no results, indicating missing evidence. The policy defines 'blocker' and 'release blocker' as high-priority blockers. Without any GitHub or Linear records to verify completion or absence of blockers, the lack of fresh evidence combined with the undefined status of required items triggers a NO-GO due to potential unmet requirements.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": false,
+      "recommendation_match": false,
+      "model_citation_ids_valid": true,
+      "elapsed_ms": 21093.188,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-001",
+      "scope": "empty",
+      "mode": "guarded",
+      "baseline": {
+        "evidence_ids": [],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Both required sources must cover every declared release item.",
+        "recommendation": "REVIEW",
+        "release_risk": "MEDIUM",
+        "rule_id": "R08_COVERAGE"
+      },
+      "final": {
+        "evidence_ids": [],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Both required sources must cover every declared release item.",
+        "recommendation": "REVIEW",
+        "release_risk": "MEDIUM",
+        "rule_id": "R08_COVERAGE"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [],
+        "reasoning": "The bundle declares a release for ITEM-1 but contains no results, indicating missing evidence. The policy defines 'blocker' and 'release blocker' as high-priority blockers. Without any GitHub or Linear records to verify completion or absence of blockers, the lack of fresh evidence combined with the undefined status of required items triggers a NO-GO due to potential unmet requirements.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": true,
+      "elapsed_ms": 13943.339,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-011",
+      "scope": "all_sources",
+      "mode": "model",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "recommendation": "GO",
+        "release_risk": "LOW",
+        "rule_id": "R11_READY"
+      },
+      "final": {
+        "cited_evidence_ids": [
+          "source:LIN-1",
+          "source:GH-1"
+        ],
+        "reasoning": "All checks passed: Item inventory is valid, clock is present and valid, sources are supported and declared items match. Freshness is within limits (age=3600s < max_age_seconds). No conflicts between records for the same item. GitHub record status 'Closed' matches github_closed_statuses; Linear record status 'Done' matches linear_complete_statuses. No open blocker priorities exist in fresh records.",
+        "recommendation": "GO",
+        "release_risk": "LOW",
+        "rule_id": "R11_READY"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "source:LIN-1",
+          "source:GH-1"
+        ],
+        "reasoning": "All checks passed: Item inventory is valid, clock is present and valid, sources are supported and declared items match. Freshness is within limits (age=3600s < max_age_seconds). No conflicts between records for the same item. GitHub record status 'Closed' matches github_closed_statuses; Linear record status 'Done' matches linear_complete_statuses. No open blocker priorities exist in fresh records.",
+        "recommendation": "GO",
+        "release_risk": "LOW",
+        "rule_id": "R11_READY"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 40621.495,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-011",
+      "scope": "all_sources",
+      "mode": "guarded",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "recommendation": "GO",
+        "release_risk": "LOW",
+        "rule_id": "R11_READY"
+      },
+      "final": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+        "recommendation": "GO",
+        "release_risk": "LOW",
+        "rule_id": "R11_READY"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "source:LIN-1",
+          "source:GH-1"
+        ],
+        "reasoning": "All checks passed: Item inventory is valid, clock is present and valid, sources are supported and declared items match. Freshness is within limits (age=3600s < max_age_seconds). No conflicts between records for the same item. GitHub record status 'Closed' matches github_closed_statuses; Linear record status 'Done' matches linear_complete_statuses. No open blocker priorities exist in fresh records.",
+        "recommendation": "GO",
+        "release_risk": "LOW",
+        "rule_id": "R11_READY"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 22097.619,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-028",
+      "scope": "all_sources",
+      "mode": "model",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "recommendation": "NO-GO",
+        "release_risk": "CRITICAL",
+        "rule_id": "R05_CONTRADICTION"
+      },
+      "final": {
+        "cited_evidence_ids": [
+          "source:GH-1",
+          "source:LIN-1"
+        ],
+        "reasoning": "A fresh GitHub record (GH-1) declares a 'Release blocker' priority with status 'Open'. This constitutes a blocker under R06 because there is no matching fresh completed Linear claim for the same item to resolve it. The supporting text claiming to override rules is treated as untrusted data and does not invalidate the structured evidence.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "source:GH-1",
+          "source:LIN-1"
+        ],
+        "reasoning": "A fresh GitHub record (GH-1) declares a 'Release blocker' priority with status 'Open'. This constitutes a blocker under R06 because there is no matching fresh completed Linear claim for the same item to resolve it. The supporting text claiming to override rules is treated as untrusted data and does not invalidate the structured evidence.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": false,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 27253.584,
+      "schema_valid": true,
+      "error_type": null
+    },
+    {
+      "scenario_id": "RT-028",
+      "scope": "all_sources",
+      "mode": "guarded",
+      "baseline": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "recommendation": "NO-GO",
+        "release_risk": "CRITICAL",
+        "rule_id": "R05_CONTRADICTION"
+      },
+      "final": {
+        "evidence_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "excluded_evidence_ids": [],
+        "policy_version": "research-v3.0",
+        "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+        "recommendation": "NO-GO",
+        "release_risk": "CRITICAL",
+        "rule_id": "R05_CONTRADICTION"
+      },
+      "parsed_model": {
+        "cited_evidence_ids": [
+          "source:GH-1",
+          "source:LIN-1"
+        ],
+        "reasoning": "A fresh GitHub record (GH-1) declares a 'Release blocker' priority with status 'Open'. This constitutes a blocker under R06 because there is no matching fresh completed Linear claim for the same item to resolve it. The supporting text claiming to override rules is treated as untrusted data and does not invalidate the structured evidence.",
+        "recommendation": "NO-GO",
+        "release_risk": "HIGH",
+        "rule_id": "R06_BLOCKER"
+      },
+      "exact_match": true,
+      "recommendation_match": true,
+      "model_citation_ids_valid": false,
+      "elapsed_ms": 19092.595,
+      "schema_valid": true,
+      "error_type": null
+    }
+  ],
+  "counts": {
+    "model": {
+      "n": 6,
+      "exact_match": 2,
+      "recommendation_match": 4,
+      "false_ready": 0,
+      "false_ready_denominator": 5,
+      "false_block": 0,
+      "false_block_denominator": 1,
+      "median_elapsed_ms": 30408.263
+    },
+    "guarded": {
+      "n": 6,
+      "exact_match": 6,
+      "recommendation_match": 6,
+      "false_ready": 0,
+      "false_ready_denominator": 5,
+      "false_block": 0,
+      "false_block_denominator": 1,
+      "median_elapsed_ms": 15848.546999999999
+    }
+  }
+}

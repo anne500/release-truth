@@ -19,7 +19,8 @@ This is an engineering pilot, not the repeated 30-case final evaluation. At most
 - Dry-run command planned two calls and executed zero.
 - Tests cover policy/context inclusion, draft-answer exclusion, real separate-call orchestration with mocked transport, invalid JSON/schema, connection failure, wrong citation IDs, overwrite rejection and interrupted journal records.
 - Model factual support is always marked `not_reviewed`. Existing citation IDs alone do not prove support.
-- The 24-hour baseline has been approved by Anne. Remaining policy review and independent scenario ratings are still pending.
+- [Policy approval](verification/RESEARCH_POLICY_APPROVAL.md) is recorded. [RT-002 guided ratings](verification/RT002_GUIDED_REVIEW.md) are AI-assisted, user-approved; independent scenario ratings remain pending.
+- [Bounded live pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md): 12 actual calls across three scenarios/six conditions, with original artifacts and documented citation/semantic failures.
 
 ## 🚀 Windows steps after this change is merged
 
@@ -54,7 +55,7 @@ Outputs are under ignored `results/` and are not automatically published. A star
 
 ## ▶ Remaining
 
-1. Resolve remaining policy assumptions and collect independent labels.
-2. Run the small plumbing pilot and inspect raw output, validation and timing.
+1. Collect independent labels and factual-support review.
+2. The bounded pilot is complete; preserve its outputs and integrate the findings into the submission.
 3. Add the reviewed-label evaluation runner, repetitions, groundedness review and final metrics.
 4. Preserve held-out evaluation boundaries and keep pilot observations separate from final results.

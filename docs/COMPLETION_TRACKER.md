@@ -18,7 +18,7 @@ Updated: 2026-12-10. This is the current completion checklist. The older roadmap
 
 **Status legend:** 🟢 **Complete** = implemented and verified for the stated checkpoint · 🟡 **Partial** = some work exists, acceptance gaps remain · ⚪ **Pending** = required work is not yet completed.
 
-**At a glance:** 🟢 **2 complete** · 🟡 **8 partial** · ⚪ **5 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the checkpoint merged into `main` through [PR #7](https://github.com/anne500/release-truth/pull/7).
+**At a glance:** 🟢 **2 complete** · 🟡 **10 partial** · ⚪ **3 pending**. These are checklist counts, not percentages of effort or overall project completion. Complete rows describe the checkpoint merged into `main` through [PR #7](https://github.com/anne500/release-truth/pull/7).
 
 | Work | Status | Acceptance evidence |
 |---|---|---|
@@ -28,15 +28,15 @@ Updated: 2026-12-10. This is the current completion checklist. The older roadmap
 | Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; [pilot inspection](verification/QWEN_ABLATION_20261210.md) found invalid citations and unsupported model claims; independent factual-support review remains |
 | Freshness and richer evidence policy | 🟡 **Partial** | [Research v3](RESEARCH_POLICY_V3.md) implements fixed-clock freshness, declared inventory and conflicts offline; human validation and operational integration remain |
 | Labeled dataset | 🟡 **Partial** | [30 draft scenarios](../evaluation/SCENARIO_REGISTER.md), four scopes each; labels and rationales are AI-authored, independent review pending |
-| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Eight-call, four-scope RT-001 pilot](verification/QWEN_ABLATION_20261210.md) preserved; reviewed-label batch evaluation and repetitions remain |
-| Evaluation report | ⚪ **Pending** | Accuracy, precision/recall/F1, false-ready/false-block denominators, confusion matrices, grounding, schema validity, repeatability, latency and limitations |
+| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Twelve-call bounded pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) preserved across three scenarios and six conditions; reviewed-label batch evaluation and repetitions remain |
+| Evaluation report | 🟡 **Partial** | [Bounded pilot report](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) includes decisions, citation failures, explicit denominators and timing limitations; independent labels, full metrics and repetitions remain |
 | Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
 | Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
 | API and Command Center | ⚪ **Pending** | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
 | Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
 | Tests and CI | 🟡 **Partial** | 72 offline tests across core, research policy and pilot runner in development; Windows verified 72 at 274ee22 (user transcript). 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
 | Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
-| Thesis evidence package | ⚪ **Pending** | Research-question/metric/artifact matrix, findings and limitations, final report material and Google Slides with speaker notes |
+| Thesis evidence package | 🟡 **Partial** | [Evidence matrix, Final Update paragraph and slide content/notes](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) prepared; final report and Google Slides integration remain |
 
 ## 🔗 Mapping to existing plans
 
@@ -55,14 +55,14 @@ The current README supersedes the older requirement for mandatory Pipeshift/Rock
 
 1. ✅ PR #7 merged after its latest CI passed; core fixes, visual identity and research preparation are now on `main`.
 2. Policy approved; [RT-002 guided ratings](verification/RT002_GUIDED_REVIEW.md) confirmed. Independent ratings remain pending and are distinct from guided review.
-3. [Four-scope RT-001 pilot and failure analysis](verification/QWEN_ABLATION_20261210.md) preserved. Next test one GO-eligible case and one adversarial-text case, then broader versioned evaluation; keep engineering pilots separate from final evaluation.
+3. [Bounded live pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) complete: 12 calls, three scenarios, six conditions. Integrate the evidence matrix and findings into the submission. Independent review and broader repeated evaluation remain.
 4. Complete runtime retrieval, policy and audit persistence.
 5. Complete API/UI, actions, deployment, media and release acceptance criteria.
 
-Fresh Ollama runs cover RT-001 across all four scopes: eight schema-valid calls, raw-mode full decision agreement 1/4 and guarded agreement 4/4 by construction. Model citation and explanation errors remain; the guard preserved the policy baseline. This is not the 30-scenario research evaluation; no hosted-provider comparison is claimed.
+Fresh Ollama runs cover RT-001 across four scopes and RT-011/RT-028 with full evidence: 12 schema-valid calls, raw-mode full decision agreement 2/6 and guarded agreement 6/6 by construction. Ten model responses contained invalid citation IDs. Independent factual-support review remains. This is not the 30-scenario research evaluation; no hosted-provider comparison is claimed.
 
 ## 🧪 Research preparation checkpoint
 
 [Verification](verification/RESEARCH_PREPARATION_20261205.md) · [Protocol](../evaluation/PROTOCOL_V1.md) · [Draft-label-free review inputs](../evaluation/review-inputs-v1.json) · [Blank ratings](../evaluation/review-ratings-v1.csv)
 
-The research-v3 policy is opt-in; its separate Ollama pilot path has now been exercised. The default CLI remains rules-v2. The frozen preparation artifacts describe the earlier checkpoint. Later evidence: [policy approval](verification/RESEARCH_POLICY_APPROVAL.md), [guided RT-002 review](verification/RT002_GUIDED_REVIEW.md), and [live pilot](verification/QWEN_PILOT_20261210.md), and [source ablation](verification/QWEN_ABLATION_20261210.md).
+The research-v3 policy is opt-in; its separate Ollama pilot path has now been exercised. The default CLI remains rules-v2. The frozen preparation artifacts describe the earlier checkpoint. Later evidence: [policy approval](verification/RESEARCH_POLICY_APPROVAL.md), [guided RT-002 review](verification/RT002_GUIDED_REVIEW.md), and [live pilot](verification/QWEN_PILOT_20261210.md), [source ablation](verification/QWEN_ABLATION_20261210.md), and [submission summary](verification/BOUNDED_PILOT_SUBMISSION_20261210.md).

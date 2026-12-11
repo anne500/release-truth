@@ -141,7 +141,7 @@ Provider adapters exist; this is not a claim that all providers have been evalua
 <a id="verification"></a>
 ## 🧪 Verification and results
 
-**December live evidence:** [RT-001 source-ablation findings and raw artifacts](docs/verification/QWEN_ABLATION_20261210.md). Eight calls across four source conditions; all schema-valid. Raw risk/recommendation/rule agreement: 1/4; guarded final agreement: 4/4 by construction. Model citation and explanation errors remain. One synthetic scenario, not independent accuracy evidence.
+**December live evidence:** [bounded pilot findings, evidence matrix and original artifacts](docs/verification/BOUNDED_PILOT_SUBMISSION_20261210.md). Twelve calls across three synthetic scenarios and six conditions; all schema-valid. Raw risk/recommendation/rule agreement: 2/6; guarded final agreement: 6/6 by construction. Ten model responses had invalid citation IDs. Independent review and full repeated evaluation remain pending.
 
 **Qwen integration preparation:** [research-v3 pilot runner and Windows instructions](docs/RESEARCH_MODEL_PILOT.md). Its dry run makes zero model calls; the initial engineering pilot is separate from final evaluation.
 
