@@ -6,3 +6,5 @@ scripts/evaluate_research.py text eol=lf
 docs/RESEARCH_POLICY_V3.md text eol=lf
 src/releasetruth/research_model.py text eol=lf
 scripts/run_research_pilot.py text eol=lf
+
+scripts/run_repeated_research_v1.py text eol=lf

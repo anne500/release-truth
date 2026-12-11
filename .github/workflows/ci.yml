@@ -35,3 +35,6 @@ jobs:
 
       - name: Plan research-v3 pilot without model calls
         run: python scripts/run_research_pilot.py
+
+      - name: Plan full frozen repeated evaluation without model calls
+        run: python scripts/run_repeated_research_v1.py
