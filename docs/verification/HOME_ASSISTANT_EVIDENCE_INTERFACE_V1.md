@@ -43,3 +43,14 @@ The replay clock is fixed at 2026-12-11T18:07:17Z for the two actual snapshots; 
 ## ⚠️ Boundaries
 
 This is an offline evidence handoff, not an automated recurring exporter or integrated live deployment. Snapshot fields are selected API metadata and decoded log excerpts, not signed attestations or full raw logs. Artifact digests are GitHub-reported; ZIP contents have not been downloaded or rehashed. No JUnit XML independently parsed. No claim of general parser coverage, failed-run ingestion, full runtime security or GenAI decision accuracy. No new model calls. The snapshot is intentionally separate from the frozen synthetic evaluation dataset. Existing 24-hour policy is unchanged; replay clock is not evidence of current readiness.
+
+## 🟢 Observed CI acceptance and report handoff
+
+[Implementation commit a3b0f3f](https://github.com/anne500/release-truth/commit/a3b0f3fc32c9ee7a5dbc74bd48855c826df9a2f2) · [CI run 48853599958](https://github.com/anne500/release-truth/actions/runs/48853599958) · [Job log](https://github.com/anne500/release-truth/actions/runs/48853599958/job/150225306839).
+
+- 91 engineering tests passed in 0.53 s, including the nine added interface checks: two real snapshots, six deliberate evidence mutations, one stale-clock replay.
+- Both real first-attempt snapshots produce MEDIUM / REVIEW / R08_COVERAGE at the declared fixed clock; stale replay produces MEDIUM / REVIEW / R07_FRESHNESS. The six mutations are rejected. These are deterministic regression checks, not independent labels or new CI executions for Home Assistant.
+- Existing deterministic CLI smoke test, research-policy conformance step, and no-model-call pilot planning step all passed. No policy, frozen evaluation fixture, Home Assistant repository or existing workflow was changed.
+- ReleaseTruth now consumes a bounded real engineering-evidence snapshot offline. Collection was performed once through read-only GitHub APIs; automated recurring export, independent artifact byte verification, live cross-source integration, and production release authorization are not demonstrated.
+
+**Report wording:** A versioned interface captured two actual Home Assistant GitHub Actions runs and translated their evidence into the unchanged ReleaseTruth research bundle. The adapter validated repository-scoped candidate, commit, run attempt, job and timestamp consistency, test-log summaries and artifact metadata. Nine interface checks passed within a 91-test regression suite. Both real successful CI snapshots yielded REVIEW because Linear delivery evidence was absent; stale evidence also yielded REVIEW. This supports the feasibility of evidence-aware deterministic release governance but does not establish production readiness or improved GenAI decision accuracy.
