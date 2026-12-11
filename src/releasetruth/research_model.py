@@ -7,10 +7,12 @@ import json
 import time
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict
 import requests
 
 from .research_policy import ResearchBundle, ResearchPolicy, evaluate_research_bundle
+
+OUTPUT_CONTRACT_VERSION = 'research-output-v2'
 
 
 class ModelResponse(BaseModel):
@@ -40,6 +42,7 @@ def run_attempt(bundle, policy, system, model, mode, base_url, timeout, post=req
     baseline = evaluate_research_bundle(bundle, policy).model_dump()
     body = request_body(bundle, policy, system, model)
     record = {
+        'output_contract_version': OUTPUT_CONTRACT_VERSION,
         'timestamp_utc': datetime.now(timezone.utc).isoformat(),
         'mode': mode, 'provider': 'ollama', 'model_requested': model,
         'policy_version': policy.policy_version,
@@ -48,6 +51,7 @@ def run_attempt(bundle, policy, system, model, mode, base_url, timeout, post=req
         'json_valid': False, 'schema_valid': False, 'error_type': None,
         'final': baseline if mode == 'guarded' else None,
         'degraded': False, 'citation_ids_valid': None,
+        'invalid_citation_ids': [], 'model_output_status': 'unavailable',
         'factual_support': 'not_reviewed', 'elapsed_ms': None,
         'prompt_eval_count': None, 'eval_count': None,
     }
@@ -64,12 +68,22 @@ def run_attempt(bundle, policy, system, model, mode, base_url, timeout, post=req
         record['schema_valid'] = True
         record['parsed_model'] = result.model_dump()
         known = {r.source_system.strip().lower()+':'+r.source_record_id.strip() for r in bundle.results}
-        record['citation_ids_valid'] = set(result.cited_evidence_ids).issubset(known)
+        record['invalid_citation_ids'] = sorted(set(result.cited_evidence_ids) - known)
+        record['citation_ids_valid'] = not record['invalid_citation_ids']
         record['model_returned'] = data.get('model')
         record['prompt_eval_count'] = data.get('prompt_eval_count')
         record['eval_count'] = data.get('eval_count')
-        if mode == 'model':
+        if not record['citation_ids_valid']:
+            # Keep the original model answer for research, but do not accept it
+            # as a final answer. Never repair a citation by guessing its source.
+            record['model_output_status'] = 'rejected_invalid_citations'
+            record['error_type'] = 'InvalidCitationError'
+            record['degraded'] = mode == 'guarded'
+        elif mode == 'model':
             record['final'] = result.model_dump()
+            record['model_output_status'] = 'citation_ids_valid_support_unreviewed'
+        else:
+            record['model_output_status'] = 'citation_ids_valid_support_unreviewed'
     except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
         record['error_type'] = type(exc).__name__
         record['degraded'] = mode == 'guarded'
