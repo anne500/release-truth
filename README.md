@@ -141,6 +141,8 @@ Provider adapters exist; this is not a claim that all providers have been evalua
 <a id="verification"></a>
 ## 🧪 Verification and results
 
+**December live evidence:** [RT-001 source-ablation findings and raw artifacts](docs/verification/QWEN_ABLATION_20261210.md). Eight calls across four source conditions; all schema-valid. Raw risk/recommendation/rule agreement: 1/4; guarded final agreement: 4/4 by construction. Model citation and explanation errors remain. One synthetic scenario, not independent accuracy evidence.
+
 **Qwen integration preparation:** [research-v3 pilot runner and Windows instructions](docs/RESEARCH_MODEL_PILOT.md). Its dry run makes zero model calls; the initial engineering pilot is separate from final evaluation.
 
 **New research checkpoint:** [policy v3](docs/RESEARCH_POLICY_V3.md) · [30-case register](evaluation/SCENARIO_REGISTER.md) · [protocol and reviewer materials](evaluation/PROTOCOL_V1.md) · [verification record](docs/verification/RESEARCH_PREPARATION_20261205.md). The opt-in offline evaluator does not change the rules-v2 CLI.

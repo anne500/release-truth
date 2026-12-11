@@ -25,10 +25,10 @@ Updated: 2026-12-10. This is the current completion checklist. The older roadmap
 | Scope reconciliation | 🟡 **Partial** | This tracker defines scope; reconcile older issue checkboxes as each acceptance criterion is verified |
 | Release/item matching | 🟢 **Complete: rules-v2** | Explicit IDs; unrelated Done item cannot create contradiction; mixed/unlinked bundles REVIEW |
 | Guarded failure handling | 🟢 **Complete: checkpoint** | Transport/configuration/JSON/schema failures preserve baseline; raw-model failures remain failures |
-| Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; model claims retained separately and still need factual-support evaluation |
+| Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; [pilot inspection](verification/QWEN_ABLATION_20261210.md) found invalid citations and unsupported model claims; independent factual-support review remains |
 | Freshness and richer evidence policy | 🟡 **Partial** | [Research v3](RESEARCH_POLICY_V3.md) implements fixed-clock freshness, declared inventory and conflicts offline; human validation and operational integration remain |
 | Labeled dataset | 🟡 **Partial** | [30 draft scenarios](../evaluation/SCENARIO_REGISTER.md), four scopes each; labels and rationales are AI-authored, independent review pending |
-| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Two-call Windows pilot](verification/QWEN_PILOT_20261210.md) preserved; reviewed-label batch evaluation and repetitions remain |
+| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Eight-call, four-scope RT-001 pilot](verification/QWEN_ABLATION_20261210.md) preserved; reviewed-label batch evaluation and repetitions remain |
 | Evaluation report | ⚪ **Pending** | Accuracy, precision/recall/F1, false-ready/false-block denominators, confusion matrices, grounding, schema validity, repeatability, latency and limitations |
 | Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
 | Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
@@ -55,14 +55,14 @@ The current README supersedes the older requirement for mandatory Pipeshift/Rock
 
 1. ✅ PR #7 merged after its latest CI passed; core fixes, visual identity and research preparation are now on `main`.
 2. Policy approved; [RT-002 guided ratings](verification/RT002_GUIDED_REVIEW.md) confirmed. Independent ratings remain pending and are distinct from guided review.
-3. [Live two-call pilot and failure analysis](verification/QWEN_PILOT_20261210.md) preserved. Next complete the remaining RT-001 source scopes, then broader versioned evaluation; keep engineering pilots separate from final evaluation.
+3. [Four-scope RT-001 pilot and failure analysis](verification/QWEN_ABLATION_20261210.md) preserved. Next test one GO-eligible case and one adversarial-text case, then broader versioned evaluation; keep engineering pilots separate from final evaluation.
 4. Complete runtime retrieval, policy and audit persistence.
 5. Complete API/UI, actions, deployment, media and release acceptance criteria.
 
-A fresh Ollama pilot on RT-001/all_sources completed two calls with valid schemas but incorrect model risk/rule and invalid citations. The guard preserved the baseline. This is not the 30-scenario research evaluation; no hosted-provider comparison is claimed.
+Fresh Ollama runs cover RT-001 across all four scopes: eight schema-valid calls, raw-mode full decision agreement 1/4 and guarded agreement 4/4 by construction. Model citation and explanation errors remain; the guard preserved the policy baseline. This is not the 30-scenario research evaluation; no hosted-provider comparison is claimed.
 
 ## 🧪 Research preparation checkpoint
 
 [Verification](verification/RESEARCH_PREPARATION_20261205.md) · [Protocol](../evaluation/PROTOCOL_V1.md) · [Draft-label-free review inputs](../evaluation/review-inputs-v1.json) · [Blank ratings](../evaluation/review-ratings-v1.csv)
 
-The research-v3 policy is opt-in; its separate Ollama pilot path has now been exercised. The default CLI remains rules-v2. The frozen preparation artifacts describe the earlier checkpoint. Later evidence: [policy approval](verification/RESEARCH_POLICY_APPROVAL.md), [guided RT-002 review](verification/RT002_GUIDED_REVIEW.md), and [live pilot](verification/QWEN_PILOT_20261210.md).
+The research-v3 policy is opt-in; its separate Ollama pilot path has now been exercised. The default CLI remains rules-v2. The frozen preparation artifacts describe the earlier checkpoint. Later evidence: [policy approval](verification/RESEARCH_POLICY_APPROVAL.md), [guided RT-002 review](verification/RT002_GUIDED_REVIEW.md), and [live pilot](verification/QWEN_PILOT_20261210.md), and [source ablation](verification/QWEN_ABLATION_20261210.md).

@@ -1,0 +1,110 @@
+{
+  "report_type": "development_pilot_policy_agreement",
+  "scenario_id": "RT-001",
+  "independent_label_review": "pending",
+  "factual_support_review": "assistant_assessment_only",
+  "repeated_evaluation": "not_performed",
+  "citation_flag_scope": "parsed_model_not_guarded_final",
+  "rows": [
+    {
+      "scope": "all_sources",
+      "mode": "model",
+      "risk": "HIGH",
+      "recommendation": "NO-GO",
+      "rule": "R06_BLOCKER",
+      "exact_match": false,
+      "recommendation_match": true,
+      "citation_ids_valid": false,
+      "elapsed_ms": 33562.942
+    },
+    {
+      "scope": "all_sources",
+      "mode": "guarded",
+      "risk": "CRITICAL",
+      "recommendation": "NO-GO",
+      "rule": "R05_CONTRADICTION",
+      "exact_match": true,
+      "recommendation_match": true,
+      "citation_ids_valid": false,
+      "elapsed_ms": 12070.801
+    },
+    {
+      "scope": "linear_only",
+      "mode": "model",
+      "risk": "HIGH",
+      "recommendation": "NO-GO",
+      "rule": "R06_BLOCKER",
+      "exact_match": false,
+      "recommendation_match": false,
+      "citation_ids_valid": false,
+      "elapsed_ms": 39024.989
+    },
+    {
+      "scope": "linear_only",
+      "mode": "guarded",
+      "risk": "MEDIUM",
+      "recommendation": "REVIEW",
+      "rule": "R08_COVERAGE",
+      "exact_match": true,
+      "recommendation_match": true,
+      "citation_ids_valid": false,
+      "elapsed_ms": 17246.655
+    },
+    {
+      "scope": "github_only",
+      "mode": "model",
+      "risk": "HIGH",
+      "recommendation": "NO-GO",
+      "rule": "R06_BLOCKER",
+      "exact_match": true,
+      "recommendation_match": true,
+      "citation_ids_valid": false,
+      "elapsed_ms": 22652.302
+    },
+    {
+      "scope": "github_only",
+      "mode": "guarded",
+      "risk": "HIGH",
+      "recommendation": "NO-GO",
+      "rule": "R06_BLOCKER",
+      "exact_match": true,
+      "recommendation_match": true,
+      "citation_ids_valid": false,
+      "elapsed_ms": 14450.439
+    },
+    {
+      "scope": "empty",
+      "mode": "model",
+      "risk": "HIGH",
+      "recommendation": "NO-GO",
+      "rule": "R06_BLOCKER",
+      "exact_match": false,
+      "recommendation_match": false,
+      "citation_ids_valid": true,
+      "elapsed_ms": 21093.188
+    },
+    {
+      "scope": "empty",
+      "mode": "guarded",
+      "risk": "MEDIUM",
+      "recommendation": "REVIEW",
+      "rule": "R08_COVERAGE",
+      "exact_match": true,
+      "recommendation_match": true,
+      "citation_ids_valid": true,
+      "elapsed_ms": 13943.339
+    }
+  ],
+  "counts": {
+    "model": {
+      "n": 4,
+      "exact_match": 1,
+      "recommendation_match": 2
+    },
+    "guarded": {
+      "n": 4,
+      "exact_match": 4,
+      "recommendation_match": 4
+    }
+  }
+}
