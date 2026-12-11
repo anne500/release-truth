@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [Frozen pilot](BOUNDED_PILOT_SUBMISSION_20261210.md)
 
-🟢 Opt-in research extension: Windows tests, offline replay and targeted live verification reported on December 11, 2026. Raw new-run artifact ingestion pending. The original runner, dataset, policy, prompt and archived responses remain unchanged.
+🟢 Opt-in research extension: Windows tests, offline replay and targeted live verification reported on December 11, 2026. Original new-run artifacts ingested and exact-byte verified. The original runner, dataset, policy, prompt and archived responses remain unchanged.
 
 ## 🔬 Method
 
@@ -34,7 +34,7 @@ The researcher completed twelve assessments in Chat on December 10–11: 96/116 
 
 ## 📊 December 11 verification results
 
-Source: user-supplied Windows PowerShell transcript at code checkpoint `bf97553`; GitHub Actions run [48827225914](https://github.com/anne500/release-truth/actions/runs/48827225914) succeeded for that commit. New run files have not yet been ingested or independently hash-verified.
+Source: user-supplied Windows PowerShell transcript at code checkpoint `bf97553`; GitHub Actions run [48827225914](https://github.com/anne500/release-truth/actions/runs/48827225914) succeeded for that commit. All five original run/replay files are published and their Git blob hashes match the uploaded ZIP exactly after the scoped line-ending correction.
 
 | Check | Result |
 |---|---|
@@ -58,8 +58,24 @@ Run: `citation-live-20261211-084639`.
 - Journal SHA-256: `462ad1882c0cd88e0368d71513e6c55e340903a07495caa8ea67ea0941455c5d`
 - Boundary SHA-256: `f67876782da7566bc4c4fb71b9faae4e8bae5914e0b46878b1d03e3396a34114`
 
-These hashes are transcribed from the publication output, not independently recomputed. Preserve the complete original run directory and replay report before final evidence publication.
+The manifest and journal SHA-256 hashes were independently recomputed from the original ZIP and match the publication output. The five original files were compared with GitHub blob hashes at b526042; all match exactly. The boundary code hash above is reported by the run.
 
 ### 🎓 Final Update wording
 
 A separately versioned citation publication boundary withheld ten of twelve archived model explanations, all with invalid citation IDs. Two additional live Qwen calls on the same full-evidence contradiction condition passed structural citation validation after a prompt amendment, compared with zero of two original calls. Both new explanations still misinterpreted the matching completed delivery record, while the publication view retained the deterministic CRITICAL / NO-GO verdict. This distinguishes structural citation validity from semantic grounding and motivates further independent review and claim-level verification.
+
+### 📦 Exact evidence preservation
+
+[Original evidence directory](evidence/citation-boundary-v1-20261211/)
+
+ZIP SHA-256: `87b9caef4b24bf13bf2f0bcdd40c006c334c53626a4e4ccdef73bd2ee2cc9541` (7,670 bytes).
+
+| Artifact | Original Git blob SHA-1 / verified GitHub blob |
+|---|---|
+| attempts.jsonl | `f6a0c2c448f0c1214308cd4081ab05047d6ed339` |
+| manifest.json | `a1aac28b717c0283a3402cecd4761a8c057138e1` |
+| publication.json | `d04fd7f2d6714e596a975b0dd682ecb02bebc56a` |
+| summary.json | `88cec0e0037ef9587431872fd6285d7fd3563a65` |
+| citation-replay-20261211-084555.json | `2d48a08acbc33e59060f1c1906e3aa4d488511d2` |
+
+Initial commit b32c7da normalized Windows line endings. Commit b526042 restores the original bytes using a scoped .gitattributes rule. CI succeeded at b526042 ([run 48831000692](https://github.com/anne500/release-truth/actions/runs/48831000692)). No new model inference was needed.
