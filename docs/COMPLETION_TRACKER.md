@@ -1,6 +1,6 @@
 # 🎯 ReleaseTruth completion tracker
 
-Updated: 2026-12-10. This is the current completion checklist. The older roadmap and issues remain historical planning references; an unchecked issue alone is not evidence that no implementation exists.
+Updated: 2026-12-11. This is the current completion checklist. The older roadmap and issues remain historical planning references; an unchecked issue alone is not evidence that no implementation exists.
 
 [🔥 Project home](../README.md) · [🎨 Visual guide](VISUAL_GUIDE.md)
 
@@ -25,7 +25,7 @@ Updated: 2026-12-10. This is the current completion checklist. The older roadmap
 | Scope reconciliation | 🟡 **Partial** | This tracker defines scope; reconcile older issue checkboxes as each acceptance criterion is verified |
 | Release/item matching | 🟢 **Complete: rules-v2** | Explicit IDs; unrelated Done item cannot create contradiction; mixed/unlinked bundles REVIEW |
 | Guarded failure handling | 🟢 **Complete: checkpoint** | Transport/configuration/JSON/schema failures preserve baseline; raw-model failures remain failures |
-| Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; [pilot inspection](verification/QWEN_ABLATION_20261210.md) found invalid citations and unsupported model claims; independent factual-support review remains |
+| Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; [pilot inspection](verification/QWEN_ABLATION_20261210.md) found invalid citations and unsupported model claims; [Citation boundary v1](verification/CITATION_BOUNDARY_V1.md) verified on archived replay and two new calls; semantic grounding and independent factual-support review remain |
 | Freshness and richer evidence policy | 🟡 **Partial** | [Research v3](RESEARCH_POLICY_V3.md) implements fixed-clock freshness, declared inventory and conflicts offline; human validation and operational integration remain |
 | Labeled dataset | 🟡 **Partial** | [30 draft scenarios](../evaluation/SCENARIO_REGISTER.md), four scopes each; labels and rationales are AI-authored, independent review pending |
 | Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Twelve-call bounded pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) preserved across three scenarios and six conditions; reviewed-label batch evaluation and repetitions remain |
@@ -34,7 +34,7 @@ Updated: 2026-12-10. This is the current completion checklist. The older roadmap
 | Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
 | API and Command Center | ⚪ **Pending** | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
 | Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
-| Tests and CI | 🟡 **Partial** | 72 offline tests across core, research policy and pilot runner in development; Windows verified 72 at 274ee22 (user transcript). 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
+| Tests and CI | 🟡 **Partial** | 82 offline tests passed on Windows at bf97553 (user transcript), including ten citation-boundary cases; GitHub CI passed at b526042. 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
 | Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
 | Thesis evidence package | 🟡 **Partial** | [Evidence matrix, Final Update paragraph and slide content/notes](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) prepared; final report and Google Slides integration remain |
 
@@ -56,8 +56,9 @@ The current README supersedes the older requirement for mandatory Pipeshift/Rock
 1. ✅ PR #7 merged after its latest CI passed; core fixes, visual identity and research preparation are now on `main`.
 2. Policy approved; [RT-002 guided ratings](verification/RT002_GUIDED_REVIEW.md) confirmed. Independent ratings remain pending and are distinct from guided review.
 3. [Bounded live pilot](verification/BOUNDED_PILOT_SUBMISSION_20261210.md) complete: 12 calls, three scenarios, six conditions. Integrate the evidence matrix and findings into the submission. Independent review and broader repeated evaluation remain.
-4. Complete runtime retrieval, policy and audit persistence.
-5. Complete API/UI, actions, deployment, media and release acceptance criteria.
+4. ✅ [Citation boundary v1](verification/CITATION_BOUNDARY_V1.md): 12 researcher ratings (96/116, non-blinded), 12-response replay (10 abstentions), two targeted live structural passes with semantic errors retained, five exact-byte evidence files. Independent second review remains pending. Consolidate ReleaseTruth and Home Assistant evidence for the Final Update.
+5. Complete runtime retrieval, policy and audit persistence.
+6. Complete API/UI, actions, deployment, media and release acceptance criteria.
 
 Fresh Ollama runs cover RT-001 across four scopes and RT-011/RT-028 with full evidence: 12 schema-valid calls, raw-mode full decision agreement 2/6 and guarded agreement 6/6 by construction. Ten model responses contained invalid citation IDs. Independent factual-support review remains. This is not the 30-scenario research evaluation; no hosted-provider comparison is claimed.
 

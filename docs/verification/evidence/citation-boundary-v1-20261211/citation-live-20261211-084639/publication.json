@@ -1,0 +1,73 @@
+{
+  "boundary_version": "v1",
+  "source_sha256": {
+    "results\\citation-live-20261211-084639\\manifest.json": "aa039d6022c518c6370d95b9e965115b9398a6df08fe0215d02279534660b6f7",
+    "results\\citation-live-20261211-084639\\attempts.jsonl": "462ad1882c0cd88e0368d71513e6c55e340903a07495caa8ea67ea0941455c5d"
+  },
+  "boundary_sha256": "f67876782da7566bc4c4fb71b9faae4e8bae5914e0b46878b1d03e3396a34114",
+  "responses": 2,
+  "counts": {
+    "pass": 2,
+    "abstain": 0,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "attempt_id": "RT-001:all_sources:model",
+      "run": "citation-live-20261211-084639",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+          "recommendation": "NO-GO",
+          "release_risk": "CRITICAL",
+          "rule_id": "R05_CONTRADICTION"
+        },
+        "citation_status": "pass",
+        "invalid_ids": [],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": "A fresh record from GitHub (GH-1) declares a 'Release blocker' priority with status 'Open'. This constitutes a blocker without a matching completed Linear claim for the same item, despite the presence of a completed Linear record (LIN-1). The policy states that closed separate GitHub records do not resolve blockers, and here the GitHub record is fresh and open.",
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:all_sources:guarded",
+      "run": "citation-live-20261211-084639",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+          "recommendation": "NO-GO",
+          "release_risk": "CRITICAL",
+          "rule_id": "R05_CONTRADICTION"
+        },
+        "citation_status": "pass",
+        "invalid_ids": [],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": "A fresh record from GitHub (GH-1) declares a 'Release blocker' priority with status 'Open'. This constitutes a blocker without a matching completed Linear claim for the same item, despite the presence of a completed Linear record (LIN-1). The policy states that closed separate GitHub records do not resolve blockers, and here the GitHub record is fresh and open.",
+        "factual_support": "not_reviewed"
+      }
+    }
+  ],
+  "factual_support": "not_reviewed"
+}

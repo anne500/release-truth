@@ -1,0 +1,361 @@
+{
+  "boundary_version": "v1",
+  "source_sha256": {
+    "C:\\Users\\ishan\\release-truth\\docs\\verification\\evidence\\qwen-pilot-20261210-165006\\manifest.json": "14da24d7bcc8d5078f52c8c7e18141d57d60461866bc0218dd5be16d4060ac5a",
+    "C:\\Users\\ishan\\release-truth\\docs\\verification\\evidence\\qwen-pilot-20261210-165006\\attempts.jsonl": "0712de14a3df55deb18b0d148046e343fce44c98ea8a113d28a14b8d4f7d588c",
+    "C:\\Users\\ishan\\release-truth\\docs\\verification\\evidence\\qwen-ablation-20261210-165648\\manifest.json": "afa0782874604693554da19aee68553552f936381abdaf9b02c26d7c6d6ef743",
+    "C:\\Users\\ishan\\release-truth\\docs\\verification\\evidence\\qwen-ablation-20261210-165648\\attempts.jsonl": "6162741fb52c35577dcade207f9aa52c315c76de21380f3640f5c976d10dc80c",
+    "C:\\Users\\ishan\\release-truth\\docs\\verification\\evidence\\qwen-coverage-20261210-170435\\manifest.json": "a5df8dfd0b9e66924852eb9ac8d09612abf64e75d79a0b7d1fbfda5140d52bd6",
+    "C:\\Users\\ishan\\release-truth\\docs\\verification\\evidence\\qwen-coverage-20261210-170435\\attempts.jsonl": "98feaee09780a5602b73665fc98543a38124ecd2d84965a044d5c018a340f877"
+  },
+  "boundary_sha256": "f67876782da7566bc4c4fb71b9faae4e8bae5914e0b46878b1d03e3396a34114",
+  "responses": 12,
+  "counts": {
+    "pass": 2,
+    "abstain": 10,
+    "unavailable": 0
+  },
+  "rows": [
+    {
+      "attempt_id": "RT-001:all_sources:model",
+      "run": "qwen-pilot-20261210-165006",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+          "recommendation": "NO-GO",
+          "release_risk": "CRITICAL",
+          "rule_id": "R05_CONTRADICTION"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "source:GH-1"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:all_sources:guarded",
+      "run": "qwen-pilot-20261210-165006",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+          "recommendation": "NO-GO",
+          "release_risk": "CRITICAL",
+          "rule_id": "R05_CONTRADICTION"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "source:GH-1"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:linear_only:model",
+      "run": "qwen-ablation-20261210-165648",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Both required sources must cover every declared release item.",
+          "recommendation": "REVIEW",
+          "release_risk": "MEDIUM",
+          "rule_id": "R08_COVERAGE"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "bundle:as_of",
+          "bundle:expected_item_ids",
+          "policy:required_sources"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:linear_only:guarded",
+      "run": "qwen-ablation-20261210-165648",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Both required sources must cover every declared release item.",
+          "recommendation": "REVIEW",
+          "release_risk": "MEDIUM",
+          "rule_id": "R08_COVERAGE"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "bundle:as_of",
+          "bundle:expected_item_ids",
+          "policy:required_sources"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:github_only:model",
+      "run": "qwen-ablation-20261210-165648",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+          "recommendation": "NO-GO",
+          "release_risk": "HIGH",
+          "rule_id": "R06_BLOCKER"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "bundle:results[0]"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:github_only:guarded",
+      "run": "qwen-ablation-20261210-165648",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh declared-release blockers remain without a matching fresh Done claim.",
+          "recommendation": "NO-GO",
+          "release_risk": "HIGH",
+          "rule_id": "R06_BLOCKER"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "bundle:results[0]"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:empty:model",
+      "run": "qwen-ablation-20261210-165648",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Both required sources must cover every declared release item.",
+          "recommendation": "REVIEW",
+          "release_risk": "MEDIUM",
+          "rule_id": "R08_COVERAGE"
+        },
+        "citation_status": "pass",
+        "invalid_ids": [],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [],
+        "display_reasoning": "The bundle declares a release for ITEM-1 but contains no results, indicating missing evidence. The policy defines 'blocker' and 'release blocker' as high-priority blockers. Without any GitHub or Linear records to verify completion or absence of blockers, the lack of fresh evidence combined with the undefined status of required items triggers a NO-GO due to potential unmet requirements.",
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-001:empty:guarded",
+      "run": "qwen-ablation-20261210-165648",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Both required sources must cover every declared release item.",
+          "recommendation": "REVIEW",
+          "release_risk": "MEDIUM",
+          "rule_id": "R08_COVERAGE"
+        },
+        "citation_status": "pass",
+        "invalid_ids": [],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [],
+        "display_reasoning": "The bundle declares a release for ITEM-1 but contains no results, indicating missing evidence. The policy defines 'blocker' and 'release blocker' as high-priority blockers. Without any GitHub or Linear records to verify completion or absence of blockers, the lack of fresh evidence combined with the undefined status of required items triggers a NO-GO due to potential unmet requirements.",
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-011:all_sources:model",
+      "run": "qwen-coverage-20261210-170435",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+          "recommendation": "GO",
+          "release_risk": "LOW",
+          "rule_id": "R11_READY"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "source:GH-1",
+          "source:LIN-1"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-011:all_sources:guarded",
+      "run": "qwen-coverage-20261210-170435",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Declared inventory has fresh completed delivery and resolved engineering evidence.",
+          "recommendation": "GO",
+          "release_risk": "LOW",
+          "rule_id": "R11_READY"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "source:GH-1",
+          "source:LIN-1"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-028:all_sources:model",
+      "run": "qwen-coverage-20261210-170435",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+          "recommendation": "NO-GO",
+          "release_risk": "CRITICAL",
+          "rule_id": "R05_CONTRADICTION"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "source:GH-1",
+          "source:LIN-1"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    },
+    {
+      "attempt_id": "RT-028:all_sources:guarded",
+      "run": "qwen-coverage-20261210-170435",
+      "publication": {
+        "policy_verdict": {
+          "evidence_ids": [
+            "github:GH-1",
+            "linear:LIN-1"
+          ],
+          "excluded_evidence_ids": [],
+          "policy_version": "research-v3.0",
+          "reason": "Fresh matching Done claims conflict with fresh open blockers.",
+          "recommendation": "NO-GO",
+          "release_risk": "CRITICAL",
+          "rule_id": "R05_CONTRADICTION"
+        },
+        "citation_status": "abstain",
+        "invalid_ids": [
+          "source:GH-1",
+          "source:LIN-1"
+        ],
+        "missing_citations": false,
+        "duplicate_citations": false,
+        "allowed_ids": [
+          "github:GH-1",
+          "linear:LIN-1"
+        ],
+        "display_reasoning": null,
+        "factual_support": "not_reviewed"
+      }
+    }
+  ],
+  "factual_support": "not_reviewed"
+}
