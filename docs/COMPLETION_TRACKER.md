@@ -1,6 +1,6 @@
 # 🎯 ReleaseTruth completion tracker
 
-Updated: 2026-12-05. This is the current completion checklist. The older roadmap and issues remain historical planning references; an unchecked issue alone is not evidence that no implementation exists.
+Updated: 2026-12-10. This is the current completion checklist. The older roadmap and issues remain historical planning references; an unchecked issue alone is not evidence that no implementation exists.
 
 [🔥 Project home](../README.md) · [🎨 Visual guide](VISUAL_GUIDE.md)
 
@@ -28,13 +28,13 @@ Updated: 2026-12-05. This is the current completion checklist. The older roadmap
 | Explanation grounding | 🟡 **Partial** | Operational explanation remains deterministic; model claims retained separately and still need factual-support evaluation |
 | Freshness and richer evidence policy | 🟡 **Partial** | [Research v3](RESEARCH_POLICY_V3.md) implements fixed-clock freshness, declared inventory and conflicts offline; human validation and operational integration remain |
 | Labeled dataset | 🟡 **Partial** | [30 draft scenarios](../evaluation/SCENARIO_REGISTER.md), four scopes each; labels and rationales are AI-authored, independent review pending |
-| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. Local pilot execution, reviewed-label batch evaluation and repetitions remain |
+| Experiment runner | 🟡 **Partial** | Versioned offline runner covers 120 conditions; a separate [Qwen pilot runner](RESEARCH_MODEL_PILOT.md) now records actual requests/results. [Two-call Windows pilot](verification/QWEN_PILOT_20261210.md) preserved; reviewed-label batch evaluation and repetitions remain |
 | Evaluation report | ⚪ **Pending** | Accuracy, precision/recall/F1, false-ready/false-block denominators, confusion matrices, grounding, schema validity, repeatability, latency and limitations |
 | Runtime retrieval | 🟡 **Partial** | CLI HTTP helper exists; normalize real responses, validate links/provenance/freshness, verify live or seeded retrieval end to end |
 | Policy and persistence | 🟡 **Partial** | Historical InsForge records exist; runtime policy loading, automatic immutable snapshots, access controls and idempotency still need implementation/verification |
 | API and Command Center | ⚪ **Pending** | Release selection, analysis, evidence, rule trace, scope toggles, history, policy editor, honest mode badges |
 | Safe remediation | ⚪ **Pending** | Evidence-linked drafts, dry run, explicit approval before external writes, audited outcomes and duplicate prevention |
-| Tests and CI | 🟡 **Partial** | 72 offline tests across core, research policy and pilot runner in development; Windows previously verified 55 at 7478365. 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
+| Tests and CI | 🟡 **Partial** | 72 offline tests across core, research policy and pilot runner in development; Windows verified 72 at 274ee22 (user transcript). 120/120 development conditions match draft labels. Integration/contract/mutation tooling, lint/type/secret checks and instrumentation remain |
 | Public release | ⚪ **Pending** | Reproducible seeded URL, frontend/backend, clean-checkout instructions, missing-service behavior, videos and v1.0.0 tag |
 | Thesis evidence package | ⚪ **Pending** | Research-question/metric/artifact matrix, findings and limitations, final report material and Google Slides with speaker notes |
 
@@ -54,15 +54,15 @@ The current README supersedes the older requirement for mandatory Pipeshift/Rock
 ## ▶ Next order
 
 1. ✅ PR #7 merged after its latest CI passed; core fixes, visual identity and research preparation are now on `main`.
-2. Review the [versioned policy](RESEARCH_POLICY_V3.md) and [30-case protocol](../evaluation/PROTOCOL_V1.md); collect independent ratings before model experiments.
-3. Integrate the reviewed research policy into model/guarded execution, then run versioned experiments and publish an evidence matrix and failure analysis.
+2. Policy approved; [RT-002 guided ratings](verification/RT002_GUIDED_REVIEW.md) confirmed. Independent ratings remain pending and are distinct from guided review.
+3. [Live two-call pilot and failure analysis](verification/QWEN_PILOT_20261210.md) preserved. Next complete the remaining RT-001 source scopes, then broader versioned evaluation; keep engineering pilots separate from final evaluation.
 4. Complete runtime retrieval, policy and audit persistence.
 5. Complete API/UI, actions, deployment, media and release acceptance criteria.
 
-No fresh Ollama or hosted-model experiment was run for this checkpoint. Offline tests are engineering checks, not the 30-scenario research evaluation.
+A fresh Ollama pilot on RT-001/all_sources completed two calls with valid schemas but incorrect model risk/rule and invalid citations. The guard preserved the baseline. This is not the 30-scenario research evaluation; no hosted-provider comparison is claimed.
 
 ## 🧪 Research preparation checkpoint
 
 [Verification](verification/RESEARCH_PREPARATION_20261205.md) · [Protocol](../evaluation/PROTOCOL_V1.md) · [Draft-label-free review inputs](../evaluation/review-inputs-v1.json) · [Blank ratings](../evaluation/review-ratings-v1.csv)
 
-The research-v3 path is opt-in and offline. The default CLI remains rules-v2. No new model experiment or human rating is claimed.
+The research-v3 policy is opt-in; its separate Ollama pilot path has now been exercised. The default CLI remains rules-v2. The frozen preparation artifacts describe the earlier checkpoint. Later evidence: [policy approval](verification/RESEARCH_POLICY_APPROVAL.md), [guided RT-002 review](verification/RT002_GUIDED_REVIEW.md), and [live pilot](verification/QWEN_PILOT_20261210.md).
